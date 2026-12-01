@@ -1,0 +1,26 @@
+# 2026-12-02 — Feature-Based Refactor
+
+- **Branch**: `antigravity/feature-based-refactor` (branched from `codex/antigravity-readiness` at `7116b6a`)
+- **Goal and outcome**: Refactored the entire SPA from 64 fragmented files across nested folders into 24 clean, feature-based files under `src/`, consolidated Firebase/Firestore/Cloudinary into `src/lib/firebase.js`, fixed 6 documented wiring/lint bugs, added route-level lazy loading and Vite vendor chunking, and synced tests and docs. `WORKFLOW.md` was preserved verbatim.
+- **Changes and decisions**:
+  - **Shared data & styling**:
+    - `src/lib/firebase.js` consolidates Firebase init, `useAuthState`, `ensureSenderProfile`, `signOutUser`, Cloudinary upload, and every Firestore path (`Senders/{uid}`, `message1/message`, `loveCards/card-{i}`, `finalMessage/senderInvitation`, `finalMessage/recieverResponse`, `generatedURL/{id}`, `game/puzzle/puzzlePictures/{id}`). All existing Firestore paths, field shapes, and `localStorage` keys (`letterSent`, `invitePage_draft`, `puzzleUploaderDraft`, `debugChaseMyHeart`) were preserved.
+    - `src/index.css` absorbs `romantic.css`, `guide.css`, and `EatMe.css` without duplicate `@import "tailwindcss";`.
+    - `src/shared/Guide.jsx` and `src/shared/ImageUploader.jsx` replace the old `shared/{constant,guide,ui}` directories (adding blob URL cleanup on replace/unmount).
+  - **Feature modules (`src/features/`)**:
+    - `auth/Auth.jsx`: consolidated Login, Signup, ForgotPassword (wired `sendPasswordResetEmail`), VerifyEmail (wired `sendEmailVerification`), Branding, FloatingEmojis, and `useAuthActions`.
+    - `layout/SenderLayout.jsx`: consolidated Header, mobile drawer, LogOut, and lazy sender routes; fixed `/preview` route typo (`paht='/preview'`) and passed authenticated `user?.uid` to `PuzzleUploader`.
+    - `layout/ReceiverFlow.jsx`: consolidated receiver routing, `EnvelopeGate` (with `setTimeout` cleanup), and `EndingScreen`.
+    - `letter/{letterUtils.js, LetterDecor.jsx, LetterEditor.jsx, LetterReader.jsx}`: pure `splitText` kept in `.js` for Node tests and Fast Refresh; `LetterReader` uses offscreen measurement and derived typing state (zero `react-hooks/set-state-in-effect` or `exhaustive-deps` warnings).
+    - `memories/{LoveCard.jsx, MemoriesEditor.jsx, MemoriesViewer.jsx}`: consolidated 6-card sender editor and receiver gallery with blob URL and effect cleanup.
+    - `invitation/{InvitationEditor.jsx, InvitationViewer.jsx}`: colocated `invitePage_draft` localStorage helpers; fixed "Preview Final Message" route (`/love/${uid}/finalMessage`), removed signed-in email blocker on RSVP, and wrote RSVP to the gift's `userId` instead of a hard-coded email.
+    - `share/ShareLink.jsx`: consolidated gift URL validation and generation UI.
+    - `games/{ChaseMyHeart.jsx, PuzzleUploader.jsx, PuzzleGame.jsx, EatMeGame.jsx, head.jpg}`: consolidated all 3 games + uploader; fixed puzzle uploader `userId` wiring, connected `PuzzleGame` to `fetchLatestPuzzleImages(userId)` with fallback to `PUZZLE_CONFIG.imageUrl`, cached snake head sprite in `EatMeGame`, and removed global `window.onerror` overwrite.
+  - **Removed legacy/dead code**: deleted `CreateForm.jsx`, `IntroPage.jsx`, `Letter.jsx`, `LoveGuide.jsx`, duplicate `receiver/EnvelopeGate.jsx`, `IntroductionLetter.jsx`, unused `saveToLocalStorage.js` helpers, and all replaced nested files.
+  - **Bundling, tests & docs**: added vendor `manualChunks` in `vite.config.js`, updated `tests/letter-pagination.test.mjs`, and synced `AGENTS.md`, `docs/architecture.md`, `docs/product-context.md`, and `docs/verification.md`.
+- **Verification**:
+  - **Passed**: `npm run check` (`eslint .`: 0 errors, 0 warnings; `node --test`: 3/3 passed; `vite build`: built in 2.14s with 0 chunk-size warnings and CSS reduced from 76.5 kB to 46.9 kB).
+  - **Pending (blocked / not configured)**:
+    - Browser smoke tests via `npm run dev:smoke`: server booted on `http://127.0.0.1:5173/`, but Chrome DevTools remote debugging was not active (`DevToolsActivePort` missing). Run `npm run dev:smoke` and exercise `/`, `/love/demo`, `game1`, `game2`, `game3` (desktop + mobile), and `ending` once Chrome is open or remote debugging is enabled.
+    - Live Firebase/Cloudinary integration checks (Auth recovery, Letter/Memories/Invitation/RSVP/ShareLink/PuzzleUploader Firestore writes & Cloudinary uploads): require an isolated development project configured in `.env.local`.
+- **Resume**: Run the browser smoke scenarios in `docs/verification.md` (and optional isolated-project integration tests), then review and merge `antigravity/feature-based-refactor` into `main` when ready.

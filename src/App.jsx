@@ -1,36 +1,40 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import CreateForm from "./features/auth/components/AuthContainer";
-import EventForm from "./features/sender/core/EventForm";
-import ReceiverUI from "./features/receiver/RecieverUI";
-import { useAuth } from "./hooks/userAuth";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { useAuthState } from "./lib/firebase";
 
-function App() {
-  const { user, loading } = useAuth();
+const Auth = lazy(() => import("./features/auth/Auth"));
+const SenderLayout = lazy(() => import("./features/layout/SenderLayout"));
+const ReceiverFlow = lazy(() => import("./features/layout/ReceiverFlow"));
+
+function FullScreenLoading() {
+  return (
+    <div className="text-white text-2xl font-bold flex items-center justify-center min-h-screen">
+      Loading...
+    </div>
+  );
+}
+
+export default function App() {
+  const { user, loading } = useAuthState();
 
   if (loading) {
-    return (
-      <div className="text-white text-2xl font-bold flex items-center justify-center min-h-screen">
-        Loading...
-      </div>
-    );
+    return <FullScreenLoading />;
   }
 
   return (
     <BrowserRouter>
-      <Routes>
+      <Suspense fallback={<FullScreenLoading />}>
+        <Routes>
+          {/* Public receiver gift flow */}
+          <Route path="/love/:giftId/*" element={<ReceiverFlow />} />
 
-        {/* ================= PUBLIC RECEIVER ROUTE ================= */}
-        <Route path="/love/:giftId/*" element={<ReceiverUI />} />
-
-        {/* ================= PRIVATE SENDER ROUTES ================= */}
-        <Route
-          path="/*"
-          element={user ? <EventForm /> : <CreateForm />}
-        />
-
-      </Routes>
+          {/* Authenticated sender shell or signed-out auth screens */}
+          <Route
+            path="/*"
+            element={user ? <SenderLayout user={user} /> : <Auth />}
+          />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }
-
-export default App;

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { splitText } from "../src/features/sender/Letter/letter.utils.js";
+import { splitText } from "../src/features/letter/letterUtils.js";
 
 test("an empty letter still has an editable page", () => {
   assert.deepEqual(splitText("", 300), [""]);

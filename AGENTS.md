@@ -4,7 +4,7 @@ This repository is a browser SPA built with React, Vite, JavaScript ES modules, 
 
 ## Start here
 
-- Read [the architecture map](docs/architecture.md) for the active pages and data contracts. Trace the feature from `src/App.jsx`, `src/shared/ui/MainContent.jsx`, or `src/features/receiver/RecieverUI.jsx` before editing. Some similarly named components are older experiments outside these routes.
+- Read [the architecture map](docs/architecture.md) for the active pages and data contracts. Trace the feature from `src/App.jsx`, `src/features/layout/SenderLayout.jsx`, or `src/features/layout/ReceiverFlow.jsx` before editing.
 - Use [the product context](docs/product-context.md) for the sender and receiver experience. Read [WORKFLOW.md](WORKFLOW.md) when the task involves the original product intent. Preserve the user's `WORKFLOW.md` verbatim and put new notes in `docs/`.
 - Inspect `git status --short --branch` before editing. Preserve existing changes and keep the diff focused on the requested behavior.
 - When resuming work, read the relevant [session handoff](docs/sessions/README.md) on the previous agent branch and confirm its claims against the current diff and code.
@@ -17,9 +17,10 @@ This repository is a browser SPA built with React, Vite, JavaScript ES modules, 
 
 ## Code and data
 
-- Keep feature-specific state and UI under `src/features`. Reuse shared UI and guide components under `src/shared` and the theme in `src/index.css`.
-- Follow the existing container, hook, and view split where a feature already uses it. Clean up timers, subscriptions, and browser listeners when a component unmounts or its inputs change. React Strict Mode is enabled.
-- Trace Firestore paths from both the writer and the reader. Most sender functions use the authenticated UID even where a parameter is named `userEmail`. Preserve persisted field and document names, nullable fields, image slot positions, and local draft compatibility when changing a caller.
+- Organize code by domain under `src/features/<domain>/`, keeping related hooks, helpers, and subcomponents together in one self-contained file per distinct view/role. Keep shared UI under `src/shared/`, shared Firebase/Firestore/Cloudinary logic in `src/lib/firebase.js`, and global styles/theme in `src/index.css`.
+- Clean up timers, subscriptions, object URLs, and browser listeners when a component unmounts or its inputs change. React Strict Mode is enabled.
+- Keep pure utilities that are unit-tested by `node --test` in plain `.js` files (without JSX) so native Node tests and React Fast Refresh stay clean.
+- Trace Firestore paths from both the writer and the reader in `src/lib/firebase.js`. Preserve persisted field and document names, nullable fields, image slot positions, and local draft compatibility when changing a caller.
 - Use exact casing for imports and URLs under `public/`. Linux CI and deployment resolve filenames case-sensitively.
 - Use the synthetic smoke server for UI checks and isolated development services with disposable accounts and images for integration tests. Keep environment files, real gift links, credentials, IDs, and user content out of logs, commits, and examples.
 - When adding a client environment variable, update `.env.example` and give the smoke server a synthetic value if the app reads it there.
