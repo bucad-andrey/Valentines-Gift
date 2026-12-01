@@ -17,8 +17,10 @@ npm run dev:smoke
 ## Work on the app
 
 - [AGENTS.md](AGENTS.md) has the starting points and working instructions for coding agents.
+- [Product context](docs/product-context.md) explains the sender and receiver experience and where to start with each feature.
 - [Architecture](docs/architecture.md) maps routes, feature ownership, persisted fields, and existing implementation gaps.
 - [Verification](docs/verification.md) lists automated checks and browser scenarios by feature.
+- [Agent workflow](docs/agent-workflow.md) covers Antigravity, dedicated branches, and saving sessions locally and on GitHub.
 - [WORKFLOW.md](WORKFLOW.md) contains the product design notes.
 
 Vercel serves the `dist/` build. The rewrite in [`vercel.json`](vercel.json) supports direct visits to client-side routes. Configure browser-facing environment variables in Vercel for deployments that use Firebase or Cloudinary.

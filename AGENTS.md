@@ -5,8 +5,15 @@ This repository is a browser SPA built with React, Vite, JavaScript ES modules, 
 ## Start here
 
 - Read [the architecture map](docs/architecture.md) for the active pages and data contracts. Trace the feature from `src/App.jsx`, `src/shared/ui/MainContent.jsx`, or `src/features/receiver/RecieverUI.jsx` before editing. Some similarly named components are older experiments outside these routes.
-- Read [WORKFLOW.md](WORKFLOW.md) when a task involves intended product behavior. Check the implementation gaps in the architecture map before treating a workflow note as shipped functionality.
+- Use [the product context](docs/product-context.md) for the sender and receiver experience. Read [WORKFLOW.md](WORKFLOW.md) when the task involves the original product intent. Preserve the user's `WORKFLOW.md` verbatim and put new notes in `docs/`.
 - Inspect `git status --short --branch` before editing. Preserve existing changes and keep the diff focused on the requested behavior.
+- When resuming work, read the relevant [session handoff](docs/sessions/README.md) on the previous agent branch and confirm its claims against the current diff and code.
+
+## Git and session handoff
+
+- Work on a dedicated branch for your agent and task, such as `codex/<task>` or `antigravity/<task>`. Resume an existing agent branch only when continuing that work. Keep `main` for user-approved updates.
+- Push only to your dedicated branch. A push or merge into `main` requires the user's explicit instruction and approval for that action. The standing instruction to save sessions to GitHub covers agent branches only.
+- At the end of each working session, write a short handoff under `docs/sessions/`, commit it with the task's changes locally, and push the same commit to the dedicated GitHub branch. Record verification, blockers, and the next step. Leave unrelated edits and private data outside the commit. Follow [the agent workflow](docs/agent-workflow.md) for checkpoint commands and resuming work.
 
 ## Code and data
 
