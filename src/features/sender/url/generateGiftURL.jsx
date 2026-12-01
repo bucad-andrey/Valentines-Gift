@@ -1,4 +1,4 @@
-import { collection, getDocs, doc, setDoc, serverTimestamp, updateDoc } from "firebase/firestore";
+import { collection, getDocs, doc, setDoc, serverTimestamp } from "firebase/firestore";
 import { nanoid } from "nanoid";
 import { db } from "../../../config/firestore";
 

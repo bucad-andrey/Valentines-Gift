@@ -22,5 +22,5 @@ const app = initializeApp(firebaseConfig);
 // Initialize services
 export const db = getFirestore(app);
 export const auth = getAuth(app);
-export const analytics = getAnalytics(app);
+export const analytics = firebaseConfig.measurementId ? getAnalytics(app) : null;
 export const googleProvider = new GoogleAuthProvider();

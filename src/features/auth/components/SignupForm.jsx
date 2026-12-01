@@ -17,7 +17,7 @@ export default function SignupForm({ navigate }) {
 
       // FUNCTIONALITY: go to verify screen
       navigate(AUTH_VIEW.VERIFY_EMAIL);
-    } catch (err) {
+    } catch {
       console.log("Signup failed");
     }
   };

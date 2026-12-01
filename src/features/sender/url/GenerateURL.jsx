@@ -4,7 +4,7 @@ import { auth } from '../../../config/firestore';
 import GuideOverlayed from '../../../shared/guide/GuideOverlayed';
 import { LETTER_GUIDE } from '../../../shared/constant/useGuideText';
 
-function generatedUrl() {
+function GenerateURL() {
   const [generatedUrl, setGeneratedUrl] = useState()
 
   async function handleGenerate() {
@@ -34,4 +34,4 @@ function generatedUrl() {
   )
 }
 
-export default generatedUrl;
+export default GenerateURL;

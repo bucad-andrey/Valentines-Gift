@@ -15,8 +15,6 @@ import { saveMessageWithImage } from "../../components/utils/firestoreHelpers";
 
 function IntroPage() {
   const [message, setMessage] = useState("");
-  const [imageFile, setImageFile] = useState(null);
-  const [imagePreview, setImagePreview] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [saveStatus, setSaveStatus] = useState(null);
 
@@ -32,12 +30,6 @@ function IntroPage() {
     localStorage.setItem("draftMessage", e.target.value);
   };
 
-  /* ---------- IMAGE SELECT ---------- */
-  const handleImageSelect = (file) => {
-    setImageFile(file);
-    setImagePreview(URL.createObjectURL(file));
-  };
-
   /* ---------- SAVE ---------- */
   const handleSave = async () => {
     if (!auth.currentUser) return;
@@ -49,7 +41,6 @@ function IntroPage() {
       await saveMessageWithImage({
         userEmail: auth.currentUser.uid,
         message,
-        imageFile,
       });
 
       setSaveStatus("success");
@@ -103,14 +94,6 @@ function IntroPage() {
             </p>
           )}
 
-          {/* IMAGE PREVIEW */}
-          {imagePreview && (
-            <img
-              src={imagePreview}
-              alt="Preview"
-              className="mt-6 rounded-xl max-h-80 object-cover"
-            />
-          )}
         </div>
       </div>
     </section>

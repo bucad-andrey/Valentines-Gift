@@ -1,12 +1,17 @@
 import React, { useState } from "react";
 import { db, auth, googleProvider } from "../../components/utils/firestore";
 import { setDoc, doc } from "firebase/firestore";
-import { signInWithPopup, signOut } from "firebase/auth";
+import { signInWithPopup } from "firebase/auth";
 import "../romantic.css";
 import { SpeedInsights } from '@vercel/speed-insights/react';
 
+const heartStyles = Array.from({ length: 20 }, () => ({
+  left: `${Math.random() * 100}%`,
+  bottom: `${Math.random() * 50}px`,
+  animationDelay: `${Math.random() * 5}s`,
+}));
+
 function CreateForm() {
-  const [email, setEmail] = useState("");
   const [name, setName] = useState("");
 
   const createSenderDocument = async (user) => {
@@ -38,15 +43,11 @@ function CreateForm() {
     <div className="relative min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-red-500 to-pink-600 overflow-hidden">
       <SpeedInsights/>
       {/* Floating heart particles */}
-      {Array.from({ length: 20 }).map((_, i) => (
+      {heartStyles.map((style, i) => (
         <div
           key={i}
           className="heart"
-          style={{
-            left: `${Math.random() * 100}%`,
-            bottom: `${Math.random() * 50}px`,
-            animationDelay: `${Math.random() * 5}s`
-          }}
+          style={style}
         >
           ❤️
         </div>
@@ -68,7 +69,6 @@ function CreateForm() {
             type="email"
             placeholder="Enter your Email"
             className="w-full p-3 rounded-lg bg-white/70 text-black placeholder-gray-600 focus:outline-none"
-            onChange={(e) => setEmail(e.target.value)}
           />
 
           <input

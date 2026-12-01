@@ -1,11 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export function usePuzzleGame({
   cols,
   rows,
   pieceSize,
   snapDistance,
-  maxMistakes,
   boardRef,
 }) {
   const [showHint, setShowHint] = useState(true);
@@ -13,8 +12,6 @@ export function usePuzzleGame({
   const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 });
   const [boardOffset, setBoardOffset] = useState({ x: 0, y: 0 });
   const [mistakes, setMistakes] = useState(0);
-  const [showResetMessage, setShowResetMessage] = useState(false);
-  const [isCompleted, setIsCompleted] = useState(false);
 
   const [pieces, setPieces] = useState(() => {
     const temp = [];
@@ -42,11 +39,7 @@ export function usePuzzleGame({
   });
 
   // ===== GAME RULES =====
-  useEffect(() => {
-    if (pieces.every((p) => p.isPlaced)) {
-      setIsCompleted(true);
-    }
-  }, [pieces]);
+  const isCompleted = pieces.every((piece) => piece.isPlaced);
 
   function canSnap(piece) {
     const targetX = boardOffset.x + piece.correctX;
@@ -55,20 +48,6 @@ export function usePuzzleGame({
     const dx = piece.x - targetX;
     const dy = piece.y - targetY;
     return Math.sqrt(dx * dx + dy * dy) < snapDistance;
-  }
-
-  function resetGame() {
-    setPieces((prev) =>
-      prev.map((p, index) => ({
-        ...p,
-        x: 20 + index * (pieceSize + 10),
-        y: rows * pieceSize + 60,
-        isPlaced: false,
-      }))
-    );
-    setMistakes(0);
-    setShowResetMessage(false);
-    setIsCompleted(false);
   }
 
   // ===== INTERACTIONS =====
@@ -209,7 +188,6 @@ export function usePuzzleGame({
     pieces,
     mistakes,
     isCompleted,
-    showResetMessage,
     showHint,
     setShowHint,
     grabPiece,

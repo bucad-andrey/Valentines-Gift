@@ -1,9 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 
 function Ending() {
-  const navigate = useNavigate();
-
   // FULL text that will be typed
   const fullText = "Thank you so much, see you later! 😘";
 

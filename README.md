@@ -1,19 +1,24 @@
-# React + Vite
+# Valentine’s Gift
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Valentine’s Gift is a React and Vite app for writing a letter, collecting picture memories, and sharing an invitation. The receiver opens an envelope and plays three mini-games along the way.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Use Node.js 22.12 or later in the Node 22 release line. CI uses the version in [`.node-version`](.node-version). Install the locked dependencies from the repository root.
 
-## React Compiler
+```sh
+npm ci
+npm run check
+npm run dev:smoke
+```
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+`npm run check` runs ESLint, the Node tests, and a production build. `npm run dev:smoke` serves the real app on loopback with synthetic Firebase settings. Open the URL it prints for the signed-out login screen, or append `/love/demo/game1` to try the first game. Authentication, saving, and uploads require configured development services. See the [verification guide](docs/verification.md) for the smoke routes and integration setup.
 
-Note: This will impact Vite dev & build performances.
+## Work on the app
 
-## Expanding the ESLint configuration
+- [AGENTS.md](AGENTS.md) has the starting points and working instructions for coding agents.
+- [Architecture](docs/architecture.md) maps routes, feature ownership, persisted fields, and existing implementation gaps.
+- [Verification](docs/verification.md) lists automated checks and browser scenarios by feature.
+- [WORKFLOW.md](WORKFLOW.md) contains the product design notes.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-"# Valentines-Gift" 
+Vercel serves the `dist/` build. The rewrite in [`vercel.json`](vercel.json) supports direct visits to client-side routes. Configure browser-facing environment variables in Vercel for deployments that use Firebase or Cloudinary.

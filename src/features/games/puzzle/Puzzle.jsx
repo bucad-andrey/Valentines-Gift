@@ -87,14 +87,6 @@ function Puzzle({ onComplete }) {
           ))}
 
 
-        {game.showResetMessage && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-            <div className="bg-white rounded-xl px-6 py-4 text-pink-600 font-semibold">
-              Oops 💔 Try again
-            </div>
-          </div>
-        )}
-
         {game.isCompleted && (
           <div className="absolute inset-0 flex items-center justify-center bg-black/40 z-50">
             <div className="bg-white rounded-xl px-8 py-6 text-center shadow-xl">

@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:smoke": "node scripts/dev-smoke.mjs",
     "build": "vite build",
     "lint": "eslint .",
+    "test": "node --test",
+    "check": "npm run lint && npm test && npm run build",
     "preview": "vite preview"
   },
   "dependencies": {

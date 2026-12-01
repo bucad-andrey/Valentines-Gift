@@ -18,7 +18,6 @@ function ImageUploader({
   animationType = "pop",
   initialImage = null,
   onSelect,
-  mode = "manual", // "manual" = preview only, "auto" = upload instantly
 }) {
   const inputRef = useRef(null);
   const [preview, setPreview] = useState(initialImage);

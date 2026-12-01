@@ -1,29 +1,25 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { splitText } from "./letter.utils";
+
+const CHARS_PER_PAGE = 300;
 
 // FUNCTIONALITY: manage letter state and pagination
 export function useLetter(initialText = "") {
   const [text, setText] = useState(initialText);
-  const [pages, setPages] = useState([""]);
-  const [currentPage, setCurrentPage] = useState(0);
+  const [requestedPage, setCurrentPage] = useState(0);
+  const pages = splitText(text, CHARS_PER_PAGE);
+  const currentPage = Math.min(requestedPage, pages.length - 1);
 
   // FUNCTIONALITY: recompute pages when text changes
-  useEffect(() => {
-    const newPages = splitText(text, 300);
-    setPages(newPages);
-
-    setCurrentPage((prev) =>
-      prev >= newPages.length ? newPages.length - 1 : prev
-    );
-  }, [text]);
+  if (requestedPage !== currentPage) {
+    setCurrentPage(currentPage);
+  }
   
 
   // FUNCTIONALITY: update current page text
   const updatePage = (value) => {
-    const max = 300;
-
-    const before = text.slice(0, currentPage * max);
-    const after = text.slice((currentPage + 1) * max);
+    const before = text.slice(0, currentPage * CHARS_PER_PAGE);
+    const after = text.slice((currentPage + 1) * CHARS_PER_PAGE);
 
     setText(before + value + after);
   };
@@ -34,8 +30,6 @@ export function useLetter(initialText = "") {
 
   const prevPage = () =>
     setCurrentPage((p) => Math.max(p - 1, 0));
-
-  console.log(text.length)
 
   return {
     text,

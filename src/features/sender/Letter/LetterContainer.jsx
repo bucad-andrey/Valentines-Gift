@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { auth, db } from "../../../config/firestore";
-import { doc, getDoc } from "firebase/firestore";
-import { saveMessageWithImage } from "../../../config/firestoreHelpers";
+import { auth } from "../../../config/firestore";
+import { fetchMessage, saveMessageWithImage } from "../../../config/firestoreHelpers";
 import { useLetter } from "./useLetter";
 import LetterView from "./LetterView";
-import { fetchMessage } from "../../../config/firestoreHelpers";
 
 export default function LetterContainer() {
   const letter = useLetter("");
+  const { setText } = letter;
 
   const [isSaving, setIsSaving] = useState(false);
   const [saveStatus, setSaveStatus] = useState(null);
@@ -19,11 +18,11 @@ export default function LetterContainer() {
   
       const msg = await fetchMessage(userId);
   
-      letter.setText(msg);
+      setText(msg);
     };
   
     loadMessage();
-  }, []);
+  }, [setText]);
 
   // FUNCTIONALITY: persist locally
   useEffect(() => {

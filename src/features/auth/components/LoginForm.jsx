@@ -19,7 +19,7 @@ export default function LoginForm({ navigate }) {
       await login(email, password);
 
       // TODO: redirect to dashboard
-    } catch (err) {
+    } catch {
       console.log("Handled Login Error");
     }
   };

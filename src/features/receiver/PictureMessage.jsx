@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import LoveCard from "../sender/message/LoveCard";
-import { auth } from "../../config/firestore";
 import { fetchLoveCards } from "../../config/firestoreHelpers";
 
 function PictureMessage({userId}) {

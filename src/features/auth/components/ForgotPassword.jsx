@@ -11,7 +11,9 @@ export default function ForgotPassword({ navigate }) {
     try {
       await resetPassword(email);
       alert("Reset email sent!");
-    } catch {}
+    } catch {
+      // The form displays errors from the auth hook.
+    }
   };
 
   return (

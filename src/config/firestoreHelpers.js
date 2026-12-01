@@ -4,10 +4,6 @@ import {
   serverTimestamp,
   collection,
   getDocs,
-  addDoc,
-  query,
-  orderBy,
-  limit,
   getDoc,
 } from "firebase/firestore";
 import { db } from "./firestore";

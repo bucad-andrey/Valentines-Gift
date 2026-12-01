@@ -1,9 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
 import LetterDecor from "./LetterDecor";
-import GuideTrigger from "../../../shared/guide/GuideTrigger";
-import GuideModal from "../../../shared/guide/GuideModal";
-import { useGuideModal } from "../../../shared/guide/useGuideModal";
 import { LETTER_GUIDE } from "../../../shared/constant/useGuideText";
 import GuideOverlayed from "../../../shared/guide/GuideOverlayed";
 
@@ -18,8 +14,6 @@ export default function LetterView({
   isSaving,
   saveStatus,
 }) {
-  const { isOpen, openGuide, closeGuide } = useGuideModal();
-  
   return (
     <section className="
     w-full min-h-screen 

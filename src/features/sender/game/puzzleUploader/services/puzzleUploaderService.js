@@ -5,7 +5,6 @@ import {
   query,
   orderBy,
   getDocs,
-  limit,
   deleteDoc,
   doc,
 } from "firebase/firestore";

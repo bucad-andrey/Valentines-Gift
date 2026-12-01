@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import GameCanvas from "./GameCanvas";
 import { useSnakeGame } from "./useSnakeGame";
@@ -6,17 +6,8 @@ import './EatMe.css'
 
 function EatMe() {
   const game = useSnakeGame();
-  const [showOverlay, setShowOverlay] = useState(false);
   const navigate = useNavigate();
-
-  // Show overlay when game ends
-  useEffect(() => {
-    if (game.status === "WIN" || game.status === "LOSE" || game.status === "WALL") {
-      setShowOverlay(true);
-    } else {
-      setShowOverlay(false);
-    }
-  }, [game.status]);
+  const showOverlay = ["WIN", "LOSE", "WALL"].includes(game.status);
 
   // Reset game
   const handleTryAgain = () => {

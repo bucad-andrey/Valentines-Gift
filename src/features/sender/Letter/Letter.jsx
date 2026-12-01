@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { auth } from "../../utils/firestore";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "../../utils/firestore";
@@ -112,47 +111,6 @@ function Letter() {
     if (currentPage > 0) {
       setCurrentPage((prev) => prev - 1);
     }
-  };
-
-
-  const letterImages = { 
-    left:[ "/letterFW.png" , "/letterLFW.png" , "/letterSTB.png" ], 
-    right :[ "/letterHeart.png", "/letterRFW.png", "/letterStar.png", ], 
-    bottom : ["/letterCC.png"]
-  }; 
-    
-  const leftVariant = { 
-    hidden: { 
-      x: -100, 
-      opacity: 0 }, 
-
-    visible: (index) => ({ 
-      x: 0, 
-      opacity: 1, 
-      transition: { delay: index * 0.2, duration: 0.6, }, 
-    }), 
-  }; 
-
-  const rightVariant = { 
-    hidden: { x: 100, 
-      opacity: 0 }, 
-
-    visible: (index) => ({ 
-      x: 0, 
-      opacity: 1, 
-      transition: { delay: index * 0.2, duration: 0.6, }, 
-    }), 
-  }; 
-
-  const bottomVariant = { 
-    hidden: { 
-      y: 100, 
-      opacity: 0 },
-
-    visible: { 
-      y: 0, 
-      opacity: 1, 
-      transition: { duration: 0.8, }, }, 
   };
 
 
