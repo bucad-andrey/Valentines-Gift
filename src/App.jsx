@@ -8,8 +8,13 @@ const ReceiverFlow = lazy(() => import("./features/layout/ReceiverFlow"));
 
 function FullScreenLoading() {
   return (
-    <div className="text-white text-2xl font-bold flex items-center justify-center min-h-screen">
-      Loading...
+    <div className="min-h-screen bg-gradient-to-br from-primary-soft to-secondary-soft text-primary-text flex flex-col items-center justify-center gap-3">
+      <span className="text-3xl animate-pulse" aria-hidden="true">
+        💕
+      </span>
+      <p className="text-base font-medium text-secondary-text">
+        Loading your studio...
+      </p>
     </div>
   );
 }

@@ -15,7 +15,7 @@ Run `npm run dev:smoke` and use the loopback URL printed by Vite. This server us
 
 | Open | Verify |
 | --- | --- |
-| `/` or `/letter` | Signed-out login renders. Switch to signup and back. Open the password reset screen and return to login. |
+| `/` or `/letter` | Signed-out login renders cleanly on desktop and mobile. Switch between Sign In, Create Account (verify Username, Email, Password, password visibility toggle, and circular Terms & Conditions toggle validation), and Forgot Password. |
 | `/love/demo` | The envelope renders while signed out. Open it and check that an incorrect attempt leaves the envelope locked. For an unlock test, use the demo value defined in `src/features/layout/ReceiverFlow.jsx`. |
 | `/love/demo/game1` | Start the game, tap a heart to gain a point, and check that a bomb costs one life. Verify retry after loss and that the win button leads to `introduction` under the same gift link. |
 | `/love/demo/game2` | Toggle the hint, try a wrong drop, then check that correctly placed pieces snap into position. Exercise drag with a mouse and on a touch viewport. |
@@ -34,7 +34,7 @@ Use a browser’s console and network panel to check the touched route for runti
 
 | Feature | What to verify |
 | --- | --- |
-| Auth and sender navigation | Sign up or log in with a disposable account. Confirm `/` lands on `/letter`, password reset and verification resend work, the header reaches each sender page, and logout returns to login. Check the mobile drawer when changing navigation. |
+| Auth and sender navigation | Sign up with Username + accepted Terms or log in with a disposable account. Confirm first-time users see the Greeting & Occasion Picker (`Ask for a Date` vs `Birthday Greeting`), choosing an occasion lands on the `/` Home Dashboard with live Gift Readiness, switching occasions updates copy and nav labels, the desktop navbar and mobile slide-over drawer reach each sender page, and logout returns to login. |
 | Letter | Save a short letter, then a multi-page version with line breaks. Reload and confirm the saved text. Open `/preview` and the generated link’s `introduction` route in a signed-out window and check typing, skip, and pagination. |
 | Memories | Upload a test image and save a caption. Reload, change just the caption, save again, and confirm that the image URL survives. Check card order and the continue button in the receiver view. |
 | Invitation | Verify missing-field feedback. Save a future local time, multiple location images with one selected, a message, and an optional soundtrack. Reload and verify that image positions and selected index survive. Click Preview Final Message and verify the receiver `finalMessage` route. |

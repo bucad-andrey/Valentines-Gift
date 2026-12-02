@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { auth, fetchInvitation, saveInvitation } from "../../lib/firebase";
 import ImageUploader from "../../shared/ImageUploader";
+import { getOccasionConfig } from "../home/studioUtils";
 
 const INVITE_DRAFT_KEY = "invitePage_draft";
 const INVITE_TYPES = ["movie night", "coffee", "surprise", "custom"];
@@ -33,8 +34,9 @@ function readFileAsDataURL(file) {
   });
 }
 
-export default function InvitationEditor() {
+export default function InvitationEditor({ occasion = "date" }) {
   const navigate = useNavigate();
+  const occasionConfig = getOccasionConfig(occasion);
 
   const [invitationType, setInvitationType] = useState("");
   const [customType, setCustomType] = useState("");
@@ -266,16 +268,16 @@ export default function InvitationEditor() {
       <div className="max-w-3xl mx-auto bg-white/60 backdrop-blur-xl p-5 sm:p-8 rounded-3xl shadow-2xl space-y-7 border border-white/30">
         <div className="space-y-2">
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-            The Invitation
+            {occasionConfig.editorHeading}
           </h2>
           <p className="text-primary-text/80">
-            Save the final details—then preview it like your partner will see it.
+            {occasionConfig.editorSubtitle}
           </p>
         </div>
 
         {/* Invitation Type */}
         <div className="space-y-3">
-          <p className="font-semibold">Invitation Type</p>
+          <p className="font-semibold">{occasionConfig.editorTypeLabel}</p>
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-3">
             {INVITE_TYPES.map((type) => (
               <label

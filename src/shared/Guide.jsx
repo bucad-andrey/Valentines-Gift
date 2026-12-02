@@ -20,14 +20,16 @@ function GuideTrigger({ onClick, className = "" }) {
       whileTap={{ scale: 0.95 }}
       aria-label="Open guide"
       className={`
-        w-10 h-10
+        w-11 h-11
         rounded-full
-        bg-white/90
+        bg-primary
+        text-white
         shadow-lg
-        border border-gray-200
+        border border-rose-300/60
         flex items-center justify-center
-        text-xl font-bold text-white
+        text-lg font-bold
         backdrop-blur-sm
+        hover:bg-primary-hover
         ${className}
       `}
     >

@@ -6,12 +6,13 @@
 
 | Entry | Active owner | Behavior |
 | --- | --- | --- |
-| Signed-out sender entry | `features/auth/Auth.jsx` | Login, signup, Google sign-in, password reset, email verification resend, branding, and floating emojis. |
-| `/` while signed in | `features/layout/SenderLayout.jsx` | Renders the responsive header, mobile drawer, logout button, and sender routes, redirecting `/` to `/letter`. |
+| Signed-out sender entry | `features/auth/Auth.jsx` | Responsive login, signup (username, email, password, circular Terms & Conditions toggle), Google sign-in, password reset, branding, and subtle drifting ambient emojis using `authUtils.js`. |
+| `/` while signed in (first-time / unset occasion) | `features/home/OccasionOnboarding.jsx` | Full-screen personalized welcome and first-time occasion picker (`Ask for a Date` vs `Birthday Greeting`) mounted by `SenderLayout.jsx` until `Senders/{uid}.giftOccasion` is chosen. |
+| `/` while signed in | `features/layout/SenderLayout.jsx` & `features/home/HomeDashboard.jsx` | Renders the floating frosted-glass desktop navbar, mobile top bar + slide-over glass drawer, and the Gift Studio Home Dashboard with live occasion switching, readiness checklist, and receiver experience overview (`studioUtils.js`). |
 | `/letter` | `features/letter/LetterEditor.jsx` | Loads, drafts (`letterSent`), and saves the letter in 300-character pages using `letterUtils.js` and `LetterDecor.jsx`. |
 | `/preview` | `features/letter/LetterReader.jsx` | Previews the signed-in sender's live letter using the same reader component as the receiver route. |
 | `/memories` | `features/memories/MemoriesEditor.jsx` | Edits up to six image and caption cards using the shared `LoveCard.jsx` component. |
-| `/invitation` | `features/invitation/InvitationEditor.jsx` | Edits the event type, local date/time, up to three location photos, dress code, soundtrack, message, and preview navigation. |
+| `/invitation` | `features/invitation/InvitationEditor.jsx` | Edits the event type, local date/time, up to three location photos, dress code, soundtrack, message, and preview navigation (lightly adapting heading copy when `giftOccasion === "birthday"`). |
 | `/puzzle` | `features/games/PuzzleUploader.jsx` | Validates PNG/JPEG/WebP images (<= 5 MB), persists local draft previews, uploads to Cloudinary, and maintains latest 3 Firestore records. |
 | `/generateUrl` | `features/share/ShareLink.jsx` | Verifies letter, memories, and invitation collections before writing gift metadata and displaying the share link. |
 | `/love/:giftId/*` | `features/layout/ReceiverFlow.jsx` | Mounts the envelope gate, receiver mini-game/content route tree, and closing ending screen. |
@@ -35,7 +36,7 @@ Shared UI lives in `src/shared/Guide.jsx` (floating help button + modal + topic 
 
 | Firestore path | Stored data and behavior |
 | --- | --- |
-| `Senders/{uid}` | Account profile created on signup or Google login. The document key is the Firebase Auth UID. |
+| `Senders/{uid}` | Account profile created on signup or Google login. Stores `uid`, `email`, `createdAt`, optional `username`, and optional `giftOccasion` (`"date"` or `"birthday"`) with `occasionUpdatedAt`. The document key is the Firebase Auth UID. |
 | `Senders/{uid}/message1/message` | Letter string in `value` and an `updatedAt` timestamp. The receiver subscribes to this document. |
 | `Senders/{uid}/loveCards/card-{index}` | Memory text in `value`, an optional `image` URL, and `updatedAt`. A text-only edit preserves the existing image. |
 | `Senders/{uid}/finalMessage/senderInvitation` | `invitationType`, `when`, `where.images`, `where.selectedIndex`, `dressCode`, `soundtrackUrl`, `message`, and `createdAt`. The image slots can contain `null`. |
@@ -53,6 +54,7 @@ Cloudinary receives image bytes through a browser upload with the configured uns
 | `invitePage_draft` | JSON managed by `InvitationEditor.jsx` with form values, selected location index, previews, and uploaded URLs. A saved Firestore invitation takes precedence on load. |
 | `puzzleUploaderDraft` | JSON managed by `PuzzleUploader.jsx` with `preview` and `uploadedUrl`. Reload restores preview and URL; a new upload requires a selected `File`. |
 | `debugChaseMyHeart` | The value `1` enables extra first-game diagnostics in `ChaseMyHeart.jsx`. |
+| `vg_sender_occasion_{uid}` | Local cache of the signed-in sender's chosen `giftOccasion` (`"date"` or `"birthday"`) managed by `SenderLayout.jsx`; Firestore `Senders/{uid}.giftOccasion` takes precedence on load. |
 
 ## Current implementation gaps
 

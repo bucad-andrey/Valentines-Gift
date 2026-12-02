@@ -32,6 +32,7 @@ export default function ShareLink() {
         type="button"
         onClick={handleGenerate}
         disabled={isGenerating}
+        className="vg-btn-primary text-white font-semibold px-6 py-3 rounded-2xl disabled:opacity-60"
       >
         {isGenerating ? "Generating..." : "Generate Url"}
       </button>

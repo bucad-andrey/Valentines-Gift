@@ -64,19 +64,115 @@ export function useAuthState() {
   return { user, loading };
 }
 
-export async function ensureSenderProfile(user) {
+export async function ensureSenderProfile(user, extra = {}) {
   if (!user?.uid) return;
 
   const userRef = doc(db, "Senders", user.uid);
   const snapshot = await getDoc(userRef);
+  const trimmedUsername =
+    typeof extra?.username === "string" ? extra.username.trim() : "";
+  const resolvedUsername =
+    trimmedUsername || (user.displayName ? user.displayName.trim() : "");
 
   if (!snapshot.exists()) {
-    await setDoc(userRef, {
+    const payload = {
       uid: user.uid,
-      email: user.email,
-      createdAt: new Date(),
-    });
+      email: user.email || "",
+      createdAt: serverTimestamp(),
+    };
+    if (resolvedUsername) {
+      payload.username = resolvedUsername;
+    }
+    await setDoc(userRef, payload);
+    return;
   }
+
+  // Merge username on existing profile only when missing so we never overwrite saved settings.
+  const existing = snapshot.data() || {};
+  if (resolvedUsername && !existing.username) {
+    await setDoc(userRef, { username: resolvedUsername }, { merge: true });
+  }
+}
+
+export async function fetchSenderProfile(userId) {
+  if (!userId) return null;
+
+  const userRef = doc(db, "Senders", userId);
+  const snapshot = await getDoc(userRef);
+
+  if (!snapshot.exists()) return null;
+  const data = snapshot.data() || {};
+
+  return {
+    uid: data.uid || userId,
+    email: data.email || "",
+    username: typeof data.username === "string" ? data.username.trim() : "",
+    giftOccasion:
+      data.giftOccasion === "date" || data.giftOccasion === "birthday"
+        ? data.giftOccasion
+        : null,
+  };
+}
+
+export async function saveSenderOccasion({ userId, occasion }) {
+  if (!userId) throw new Error("Missing userId");
+  if (occasion !== "date" && occasion !== "birthday") {
+    throw new Error("Invalid gift occasion");
+  }
+
+  const userRef = doc(db, "Senders", userId);
+  await setDoc(
+    userRef,
+    {
+      uid: userId,
+      giftOccasion: occasion,
+      occasionUpdatedAt: serverTimestamp(),
+    },
+    { merge: true }
+  );
+
+  return occasion;
+}
+
+export async function fetchGiftReadiness(userId) {
+  if (!userId) {
+    return {
+      hasLetter: false,
+      memoryCount: 0,
+      hasInvitation: false,
+      hasPuzzle: false,
+    };
+  }
+
+  const [letterResult, cardsResult, inviteResult, puzzleResult] =
+    await Promise.allSettled([
+      fetchMessage(userId),
+      fetchLoveCards(userId),
+      fetchInvitation(userId),
+      fetchLatestPuzzleImages(userId),
+    ]);
+
+  const letterText =
+    letterResult.status === "fulfilled" ? letterResult.value || "" : "";
+  const cards =
+    cardsResult.status === "fulfilled" && Array.isArray(cardsResult.value)
+      ? cardsResult.value
+      : [];
+  const invitation =
+    inviteResult.status === "fulfilled" ? inviteResult.value : null;
+  const puzzles =
+    puzzleResult.status === "fulfilled" && Array.isArray(puzzleResult.value)
+      ? puzzleResult.value
+      : [];
+
+  return {
+    hasLetter: letterText.trim().length > 0,
+    memoryCount: cards.filter(
+      (c) => (c?.value && c.value.trim().length > 0) || Boolean(c?.image)
+    ).length,
+    hasInvitation: Boolean(invitation),
+    hasPuzzle: puzzles.length > 0,
+  };
 }
 
 export async function signOutUser() {
