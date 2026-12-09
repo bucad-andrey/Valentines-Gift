@@ -1,5 +1,7 @@
 # Architecture
 
+Open [the editable architecture diagrams](architecture.drawio) in draw.io for four views of the current implementation: system overview, Sender Studio, receiver journey, and data and storage.
+
 `src/main.jsx` mounts `App` in React Strict Mode with `src/index.css`. `App` subscribes to Firebase Auth state via `useAuthState` in `src/lib/firebase.js`, then mounts `BrowserRouter` with lazy-loaded route bundles. The receiver route renders independently of whether a user is signed in. Other routes render `Auth` for signed-out visitors and `SenderLayout` for signed-in users.
 
 ## Routes and owners

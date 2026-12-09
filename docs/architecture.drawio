@@ -1,0 +1,358 @@
+<mxfile host="app.diagrams.net" type="device" pages="4">
+  <diagram id="system" name="System overview">
+    <mxGraphModel dx="1340" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1340" pageHeight="860" math="0" shadow="0" adaptiveColors="auto">
+    <root>
+      <mxCell id="0"/>
+      <mxCell id="1" parent="0"/>
+      <mxCell id="eyebrow" value="&lt;b&gt;VALENTINE’S GIFT  /  CURRENT ARCHITECTURE&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=13;fontColor=#334DB3;" vertex="1" parent="1">
+        <mxGeometry x="60" y="25" width="1000" height="20" as="geometry"/>
+      </mxCell>
+      <mxCell id="heading" value="&lt;b&gt;System overview&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=34;fontColor=#18243A;" vertex="1" parent="1">
+        <mxGeometry x="60" y="49" width="1190" height="46" as="geometry"/>
+      </mxCell>
+      <mxCell id="subtitle" value="A Vite-built React app runs in the browser and calls managed services directly." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=16;fontColor=#47576F;" vertex="1" parent="1">
+        <mxGeometry x="60" y="101" width="1205" height="24" as="geometry"/>
+      </mxCell>
+      <mxCell id="hosting" value="&lt;b style=&quot;font-size:17px&quot;&gt;SPA hosting&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;vercel.json&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Vercel rewrite serves index.html for deep links.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F4F7FD;strokeColor=#B5C4DE;" vertex="1" parent="1">
+        <mxGeometry x="445" y="145" width="450" height="66" as="geometry"/>
+      </mxCell>
+      <mxCell id="app" value="&lt;b style=&quot;font-size:17px&quot;&gt;React entry and router&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;src/main.jsx → src/App.jsx&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Strict Mode mounts App. It waits for Firebase Auth, then lazy-loads a route owner.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF0FF;strokeColor=#8EA6EA;" vertex="1" parent="1">
+        <mxGeometry x="395" y="247" width="550" height="86" as="geometry"/>
+      </mxCell>
+      <mxCell id="auth" value="&lt;b style=&quot;font-size:17px&quot;&gt;Auth&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/* · signed out&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Email and password, Google sign-in, account creation and reset.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F4F7FD;strokeColor=#B5C4DE;" vertex="1" parent="1">
+        <mxGeometry x="60" y="391" width="350" height="88" as="geometry"/>
+      </mxCell>
+      <mxCell id="sender" value="&lt;b style=&quot;font-size:17px&quot;&gt;SenderLayout&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/* · signed in&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Occasion onboarding, Gift Studio, editors and link sharing.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FDECF3;strokeColor=#E1A0B9;" vertex="1" parent="1">
+        <mxGeometry x="495" y="391" width="350" height="88" as="geometry"/>
+      </mxCell>
+      <mxCell id="receiver" value="&lt;b style=&quot;font-size:17px&quot;&gt;ReceiverFlow&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/love/:giftId/* · either auth state&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Envelope, games, gift content and RSVP. The router allows signed-out receivers.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF7F2;strokeColor=#92C5B2;" vertex="1" parent="1">
+        <mxGeometry x="930" y="391" width="350" height="88" as="geometry"/>
+      </mxCell>
+      <mxCell id="bridge" value="&lt;b style=&quot;font-size:17px&quot;&gt;Client service module&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;src/lib/firebase.js&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Initializes Firebase, exposes Auth and implements gift reads, writes and media uploads.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F1EEFC;strokeColor=#B4A4E1;" vertex="1" parent="1">
+        <mxGeometry x="395" y="535" width="550" height="86" as="geometry"/>
+      </mxCell>
+      <mxCell id="identity" value="&lt;b style=&quot;font-size:17px&quot;&gt;Firebase Auth&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Identity, session state, verification and reset.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F4F7FD;strokeColor=#B5C4DE;" vertex="1" parent="1">
+        <mxGeometry x="60" y="678" width="350" height="74" as="geometry"/>
+      </mxCell>
+      <mxCell id="store" value="&lt;b style=&quot;font-size:17px&quot;&gt;Cloud Firestore&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Sender profiles, gift documents and RSVP.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F1EEFC;strokeColor=#B4A4E1;" vertex="1" parent="1">
+        <mxGeometry x="495" y="678" width="350" height="74" as="geometry"/>
+      </mxCell>
+      <mxCell id="media" value="&lt;b style=&quot;font-size:17px&quot;&gt;Cloudinary&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Direct browser uploads. Firestore holds URLs and metadata.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FFF5E3;strokeColor=#D8B775;" vertex="1" parent="1">
+        <mxGeometry x="930" y="678" width="350" height="74" as="geometry"/>
+      </mxCell>
+      <mxCell id="notes" value="The browser also keeps drafts in localStorage. The invitation can embed YouTube or Spotify." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#47576F;" vertex="1" parent="1">
+        <mxGeometry x="60" y="789" width="1220" height="32" as="geometry"/>
+      </mxCell>
+      <mxCell id="host-app" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="hosting" target="app">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="app-auth" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="app" target="auth">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="app-sender" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="app" target="sender">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="app-receiver" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="app" target="receiver">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="auth-lib" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="auth" target="bridge">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="sender-lib" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="sender" target="bridge">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="receiver-lib" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="receiver" target="bridge">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="lib-auth" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="bridge" target="identity">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="lib-store" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="bridge" target="store">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="lib-media" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="bridge" target="media">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+    </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="sender" name="Sender Studio">
+    <mxGraphModel dx="1340" dy="845" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1340" pageHeight="845" math="0" shadow="0" adaptiveColors="auto">
+    <root>
+      <mxCell id="0"/>
+      <mxCell id="1" parent="0"/>
+      <mxCell id="eyebrow" value="&lt;b&gt;VALENTINE’S GIFT  /  CURRENT ARCHITECTURE&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=13;fontColor=#334DB3;" vertex="1" parent="1">
+        <mxGeometry x="60" y="25" width="1000" height="20" as="geometry"/>
+      </mxCell>
+      <mxCell id="heading" value="&lt;b&gt;Sender Studio&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=34;fontColor=#18243A;" vertex="1" parent="1">
+        <mxGeometry x="60" y="49" width="1190" height="46" as="geometry"/>
+      </mxCell>
+      <mxCell id="subtitle" value="The signed-in shell resolves the sender’s occasion before mounting the editor routes." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=16;fontColor=#47576F;" vertex="1" parent="1">
+        <mxGeometry x="60" y="101" width="1205" height="24" as="geometry"/>
+      </mxCell>
+      <mxCell id="layout" value="&lt;b style=&quot;font-size:17px&quot;&gt;SenderLayout&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;src/features/layout/SenderLayout.jsx&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Loads the sender profile. A valid Firestore occasion takes precedence over the per-UID browser cache.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF0FF;strokeColor=#8EA6EA;" vertex="1" parent="1">
+        <mxGeometry x="390" y="146" width="560" height="83" as="geometry"/>
+      </mxCell>
+      <mxCell id="onboarding" value="&lt;b style=&quot;font-size:17px&quot;&gt;OccasionOnboarding&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;When occasion is unset&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Choose Ask for a Date or Birthday Greeting. A successful save opens Home.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FDECF3;strokeColor=#E1A0B9;" vertex="1" parent="1">
+        <mxGeometry x="60" y="295" width="350" height="93" as="geometry"/>
+      </mxCell>
+      <mxCell id="home" value="&lt;b style=&quot;font-size:17px&quot;&gt;HomeDashboard&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/  ·  Gift Studio&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Loads readiness from the letter, memories, invitation and puzzle records.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FDECF3;strokeColor=#E1A0B9;" vertex="1" parent="1">
+        <mxGeometry x="495" y="295" width="350" height="93" as="geometry"/>
+      </mxCell>
+      <mxCell id="nav" value="&lt;b style=&quot;font-size:17px&quot;&gt;SenderHeader&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;Available once an occasion is set&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Desktop navigation and a mobile drawer link to the Studio routes.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F4F7FD;strokeColor=#B5C4DE;" vertex="1" parent="1">
+        <mxGeometry x="930" y="295" width="350" height="93" as="geometry"/>
+      </mxCell>
+      <mxCell id="routes" value="&lt;b&gt;STUDIO ROUTES&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=14;fontColor=#334DB3;" vertex="1" parent="1">
+        <mxGeometry x="60" y="430" width="400" height="24" as="geometry"/>
+      </mxCell>
+      <mxCell id="letter" value="&lt;b style=&quot;font-size:17px&quot;&gt;LetterEditor&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/letter&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Edit, draft and save the sender’s letter.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FDECF3;strokeColor=#E1A0B9;" vertex="1" parent="1">
+        <mxGeometry x="60" y="467" width="380" height="83" as="geometry"/>
+      </mxCell>
+      <mxCell id="memories" value="&lt;b style=&quot;font-size:17px&quot;&gt;MemoriesEditor&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/memories&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Edit up to six image and caption cards.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FDECF3;strokeColor=#E1A0B9;" vertex="1" parent="1">
+        <mxGeometry x="480" y="467" width="380" height="83" as="geometry"/>
+      </mxCell>
+      <mxCell id="invitation" value="&lt;b style=&quot;font-size:17px&quot;&gt;InvitationEditor&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/invitation&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Edit event details, location photos and soundtrack.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FDECF3;strokeColor=#E1A0B9;" vertex="1" parent="1">
+        <mxGeometry x="900" y="467" width="380" height="83" as="geometry"/>
+      </mxCell>
+      <mxCell id="preview" value="&lt;b style=&quot;font-size:17px&quot;&gt;LetterReader&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/preview&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Uses the same live letter reader as the receiver.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF7F2;strokeColor=#92C5B2;" vertex="1" parent="1">
+        <mxGeometry x="60" y="570" width="380" height="83" as="geometry"/>
+      </mxCell>
+      <mxCell id="puzzle" value="&lt;b style=&quot;font-size:17px&quot;&gt;PuzzleUploader&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/puzzle&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Upload a puzzle photo. The receiver can use a fallback.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FDECF3;strokeColor=#E1A0B9;" vertex="1" parent="1">
+        <mxGeometry x="480" y="570" width="380" height="83" as="geometry"/>
+      </mxCell>
+      <mxCell id="share" value="&lt;b style=&quot;font-size:17px&quot;&gt;ShareLink&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/generateUrl&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Checks that the letter, memories and final-message collections have documents.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FDECF3;strokeColor=#E1A0B9;" vertex="1" parent="1">
+        <mxGeometry x="900" y="570" width="380" height="83" as="geometry"/>
+      </mxCell>
+      <mxCell id="invitation-preview" value="&lt;b style=&quot;font-size:17px&quot;&gt;Invitation preview&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/love/{uid}/finalMessage&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;The editor opens the receiver’s final-message route directly.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF7F2;strokeColor=#92C5B2;" vertex="1" parent="1">
+        <mxGeometry x="60" y="708" width="580" height="80" as="geometry"/>
+      </mxCell>
+      <mxCell id="share-output" value="&lt;b style=&quot;font-size:17px&quot;&gt;Share link output&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/love/{uid}&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;One URL per sender UID. Link generation also writes a separate metadata record.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FFF5E3;strokeColor=#D8B775;" vertex="1" parent="1">
+        <mxGeometry x="700" y="708" width="580" height="80" as="geometry"/>
+      </mxCell>
+      <mxCell id="layout-onboarding" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="layout" target="onboarding">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="layout-home" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="layout" target="home">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="layout-nav" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="layout" target="nav">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="onboarding-home" value="Save" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="onboarding" target="home">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="share-url" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="share" target="share-output">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+    </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="receiver" name="Receiver journey">
+    <mxGraphModel dx="1340" dy="795" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1340" pageHeight="795" math="0" shadow="0" adaptiveColors="auto">
+    <root>
+      <mxCell id="0"/>
+      <mxCell id="1" parent="0"/>
+      <mxCell id="eyebrow" value="&lt;b&gt;VALENTINE’S GIFT  /  CURRENT ARCHITECTURE&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=13;fontColor=#334DB3;" vertex="1" parent="1">
+        <mxGeometry x="60" y="25" width="1000" height="20" as="geometry"/>
+      </mxCell>
+      <mxCell id="heading" value="&lt;b&gt;Receiver journey&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=34;fontColor=#18243A;" vertex="1" parent="1">
+        <mxGeometry x="60" y="49" width="1190" height="46" as="geometry"/>
+      </mxCell>
+      <mxCell id="subtitle" value="ReceiverFlow serves the gift at /love/:giftId/* and passes giftId to content views as the sender UID." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=16;fontColor=#47576F;" vertex="1" parent="1">
+        <mxGeometry x="60" y="101" width="1205" height="24" as="geometry"/>
+      </mxCell>
+      <mxCell id="flow" value="&lt;b&gt;DEFAULT PLAY ORDER&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=14;fontColor=#334DB3;" vertex="1" parent="1">
+        <mxGeometry x="60" y="156" width="600" height="20" as="geometry"/>
+      </mxCell>
+      <mxCell id="gate" value="&lt;b style=&quot;font-size:17px&quot;&gt;EnvelopeGate&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/  ·  receiver index&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;A fixed client-side check reveals the first game in place.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF7F2;strokeColor=#92C5B2;" vertex="1" parent="1">
+        <mxGeometry x="60" y="205" width="255" height="120" as="geometry"/>
+      </mxCell>
+      <mxCell id="chase" value="&lt;b style=&quot;font-size:17px&quot;&gt;ChaseMyHeart&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/game1  ·  direct route&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;The first game also opens directly at /game1.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF0FF;strokeColor=#8EA6EA;" vertex="1" parent="1">
+        <mxGeometry x="380" y="205" width="255" height="120" as="geometry"/>
+      </mxCell>
+      <mxCell id="letter" value="&lt;b style=&quot;font-size:17px&quot;&gt;LetterReader&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/introduction&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Subscribes to the sender’s letter and animates its pages.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF7F2;strokeColor=#92C5B2;" vertex="1" parent="1">
+        <mxGeometry x="700" y="205" width="255" height="120" as="geometry"/>
+      </mxCell>
+      <mxCell id="puzzle" value="&lt;b style=&quot;font-size:17px&quot;&gt;PuzzleGame&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/game2&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Uses the latest uploaded puzzle photo or a sample image.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF0FF;strokeColor=#8EA6EA;" vertex="1" parent="1">
+        <mxGeometry x="1020" y="205" width="255" height="120" as="geometry"/>
+      </mxCell>
+      <mxCell id="memories" value="&lt;b style=&quot;font-size:17px&quot;&gt;MemoriesViewer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/pictureMessage&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Fetches the sender’s cards. Continue appears after all available cards are flipped.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF7F2;strokeColor=#92C5B2;" vertex="1" parent="1">
+        <mxGeometry x="1020" y="405" width="255" height="120" as="geometry"/>
+      </mxCell>
+      <mxCell id="eat" value="&lt;b style=&quot;font-size:17px&quot;&gt;EatMeGame&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/game3&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Third game, with desktop and touch controls.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF0FF;strokeColor=#8EA6EA;" vertex="1" parent="1">
+        <mxGeometry x="700" y="405" width="255" height="120" as="geometry"/>
+      </mxCell>
+      <mxCell id="invitation" value="&lt;b style=&quot;font-size:17px&quot;&gt;InvitationViewer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/finalMessage&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Loads event details and optional music. An RSVP save advances the flow.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF7F2;strokeColor=#92C5B2;" vertex="1" parent="1">
+        <mxGeometry x="380" y="405" width="255" height="120" as="geometry"/>
+      </mxCell>
+      <mxCell id="ending" value="&lt;b style=&quot;font-size:17px&quot;&gt;EndingScreen&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/ending&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Closes the gift after the RSVP.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF7F2;strokeColor=#92C5B2;" vertex="1" parent="1">
+        <mxGeometry x="60" y="405" width="255" height="120" as="geometry"/>
+      </mxCell>
+      <mxCell id="link" value="&lt;b style=&quot;font-size:17px&quot;&gt;Content lookup&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;/love/{uid} → Senders/{uid}&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;The link uses the sender UID directly. Receiver pages read the sender’s current data without looking up the generated link record.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F1EEFC;strokeColor=#B4A4E1;" vertex="1" parent="1">
+        <mxGeometry x="60" y="595" width="580" height="100" as="geometry"/>
+      </mxCell>
+      <mxCell id="boundary" value="&lt;b style=&quot;font-size:17px&quot;&gt;Access and expiration&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;The envelope is a UI step. The receiver code does not enforce expiry. Firestore rules are managed outside this repository.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FFF5E3;strokeColor=#D8B775;" vertex="1" parent="1">
+        <mxGeometry x="700" y="595" width="575" height="100" as="geometry"/>
+      </mxCell>
+      <mxCell id="refs" value="Route order and transitions come from ReceiverFlow.jsx and its feature views. Route labels are relative to /love/:giftId." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=14;fontColor=#47576F;" vertex="1" parent="1">
+        <mxGeometry x="60" y="729" width="1200" height="28" as="geometry"/>
+      </mxCell>
+      <mxCell id="gate-chase" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="gate" target="chase">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="chase-letter" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="chase" target="letter">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="letter-puzzle" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="letter" target="puzzle">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="puzzle-memory" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="puzzle" target="memories">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="memory-eat" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="memories" target="eat">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="eat-invite" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="eat" target="invitation">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="invite-ending" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="invitation" target="ending">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+    </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="data" name="Data and storage">
+    <mxGraphModel dx="1340" dy="1120" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1340" pageHeight="1120" math="0" shadow="0" adaptiveColors="auto">
+    <root>
+      <mxCell id="0"/>
+      <mxCell id="1" parent="0"/>
+      <mxCell id="eyebrow" value="&lt;b&gt;VALENTINE’S GIFT  /  CURRENT ARCHITECTURE&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=13;fontColor=#334DB3;" vertex="1" parent="1">
+        <mxGeometry x="60" y="25" width="1000" height="20" as="geometry"/>
+      </mxCell>
+      <mxCell id="heading" value="&lt;b&gt;Data and storage&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=34;fontColor=#18243A;" vertex="1" parent="1">
+        <mxGeometry x="60" y="49" width="1190" height="46" as="geometry"/>
+      </mxCell>
+      <mxCell id="subtitle" value="Firestore document paths, the feature that writes each one, and its current readers." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=16;fontColor=#47576F;" vertex="1" parent="1">
+        <mxGeometry x="60" y="101" width="1205" height="24" as="geometry"/>
+      </mxCell>
+      <mxCell id="writes" value="&lt;b&gt;WRITES&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=14;fontColor=#334DB3;" vertex="1" parent="1">
+        <mxGeometry x="60" y="151" width="290" height="25" as="geometry"/>
+      </mxCell>
+      <mxCell id="paths" value="&lt;b&gt;CLOUD FIRESTORE DOCUMENTS&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=14;fontColor=#334DB3;" vertex="1" parent="1">
+        <mxGeometry x="405" y="151" width="530" height="25" as="geometry"/>
+      </mxCell>
+      <mxCell id="reads" value="&lt;b&gt;READS&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=14;fontColor=#334DB3;" vertex="1" parent="1">
+        <mxGeometry x="975" y="151" width="305" height="25" as="geometry"/>
+      </mxCell>
+      <mxCell id="profile-writer" value="&lt;b style=&quot;font-size:17px&quot;&gt;Auth / SenderLayout&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Ensure profile and save occasion&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FDECF3;strokeColor=#E1A0B9;" vertex="1" parent="1">
+        <mxGeometry x="60" y="191" width="305" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="profile-doc" value="&lt;b style=&quot;font-size:17px&quot;&gt;Sender profile&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;Senders/{uid}&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;UID, email, username and gift occasion&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F1EEFC;strokeColor=#B4A4E1;" vertex="1" parent="1">
+        <mxGeometry x="405" y="191" width="530" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="profile-reader" value="&lt;b style=&quot;font-size:17px&quot;&gt;SenderLayout&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Load profile and resolve occasion&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF7F2;strokeColor=#92C5B2;" vertex="1" parent="1">
+        <mxGeometry x="975" y="191" width="305" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="letter-writer" value="&lt;b style=&quot;font-size:17px&quot;&gt;LetterEditor&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Save letter&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FDECF3;strokeColor=#E1A0B9;" vertex="1" parent="1">
+        <mxGeometry x="60" y="291" width="305" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="letter-doc" value="&lt;b style=&quot;font-size:17px&quot;&gt;Letter&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;message1/message&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Text in value and an updatedAt timestamp&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F1EEFC;strokeColor=#B4A4E1;" vertex="1" parent="1">
+        <mxGeometry x="405" y="291" width="530" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="letter-reader" value="&lt;b style=&quot;font-size:17px&quot;&gt;Editor / dashboard / LetterReader&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;One-time reads and a live subscription&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF7F2;strokeColor=#92C5B2;" vertex="1" parent="1">
+        <mxGeometry x="975" y="291" width="305" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="cards-writer" value="&lt;b style=&quot;font-size:17px&quot;&gt;MemoriesEditor&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Save cards and optional photos&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FDECF3;strokeColor=#E1A0B9;" vertex="1" parent="1">
+        <mxGeometry x="60" y="391" width="305" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="cards-doc" value="&lt;b style=&quot;font-size:17px&quot;&gt;Memory cards&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;loveCards/card-{index}&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Caption in value. Image URL survives caption-only edits.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F1EEFC;strokeColor=#B4A4E1;" vertex="1" parent="1">
+        <mxGeometry x="405" y="391" width="530" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="cards-reader" value="&lt;b style=&quot;font-size:17px&quot;&gt;Editor / dashboard / MemoriesViewer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Fetch the card collection&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF7F2;strokeColor=#92C5B2;" vertex="1" parent="1">
+        <mxGeometry x="975" y="391" width="305" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="invite-writer" value="&lt;b style=&quot;font-size:17px&quot;&gt;InvitationEditor&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Save event details and photos&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FDECF3;strokeColor=#E1A0B9;" vertex="1" parent="1">
+        <mxGeometry x="60" y="491" width="305" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="invite-doc" value="&lt;b style=&quot;font-size:17px&quot;&gt;Invitation&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;finalMessage/senderInvitation&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Event and soundtrack. Image slots can be null.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F1EEFC;strokeColor=#B4A4E1;" vertex="1" parent="1">
+        <mxGeometry x="405" y="491" width="530" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="invite-reader" value="&lt;b style=&quot;font-size:17px&quot;&gt;Editor / dashboard / InvitationViewer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Fetch saved invitation&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF7F2;strokeColor=#92C5B2;" vertex="1" parent="1">
+        <mxGeometry x="975" y="491" width="305" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="puzzle-writer" value="&lt;b style=&quot;font-size:17px&quot;&gt;PuzzleUploader&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Upload photo and trim old records&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FDECF3;strokeColor=#E1A0B9;" vertex="1" parent="1">
+        <mxGeometry x="60" y="591" width="305" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="puzzle-doc" value="&lt;b style=&quot;font-size:17px&quot;&gt;Puzzle photos&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;game/puzzle/puzzlePictures/{imageId}&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;URL and file metadata. Latest three records retained.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F1EEFC;strokeColor=#B4A4E1;" vertex="1" parent="1">
+        <mxGeometry x="405" y="591" width="530" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="puzzle-reader" value="&lt;b style=&quot;font-size:17px&quot;&gt;Dashboard / PuzzleGame&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Read newest uploads. The game uses the first.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF7F2;strokeColor=#92C5B2;" vertex="1" parent="1">
+        <mxGeometry x="975" y="591" width="305" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="share-writer" value="&lt;b style=&quot;font-size:17px&quot;&gt;ShareLink&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Check required collections and generate&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FDECF3;strokeColor=#E1A0B9;" vertex="1" parent="1">
+        <mxGeometry x="60" y="691" width="305" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="share-doc" value="&lt;b style=&quot;font-size:17px&quot;&gt;Generated link record&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;generatedURL/{generatedId}&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Random ID, base path, expiry and analytics fields&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F1EEFC;strokeColor=#B4A4E1;" vertex="1" parent="1">
+        <mxGeometry x="405" y="691" width="530" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="share-reader" value="&lt;b style=&quot;font-size:17px&quot;&gt;No receiver lookup&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;The emitted URL carries the sender UID&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F4F7FD;strokeColor=#B5C4DE;" vertex="1" parent="1">
+        <mxGeometry x="975" y="691" width="305" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="response-writer" value="&lt;b style=&quot;font-size:17px&quot;&gt;InvitationViewer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Save RSVP, then go to /ending&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#EAF7F2;strokeColor=#92C5B2;" vertex="1" parent="1">
+        <mxGeometry x="60" y="791" width="305" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="response-doc" value="&lt;b style=&quot;font-size:17px&quot;&gt;RSVP&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-family:Consolas,monospace;font-size:13px;color:#334DB3&quot;&gt;finalMessage/recieverResponse&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;receiverResponse holds attending, message and createdAt&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F1EEFC;strokeColor=#B4A4E1;" vertex="1" parent="1">
+        <mxGeometry x="405" y="791" width="530" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="response-reader" value="&lt;b style=&quot;font-size:17px&quot;&gt;No app reader&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;The RSVP write completes the gift flow&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F4F7FD;strokeColor=#B5C4DE;" vertex="1" parent="1">
+        <mxGeometry x="975" y="791" width="305" height="77" as="geometry"/>
+      </mxCell>
+      <mxCell id="prefix" value="Document paths below the profile are relative to Senders/{uid}. The stored RSVP spelling is preserved." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#47576F;" vertex="1" parent="1">
+        <mxGeometry x="60" y="882" width="1220" height="32" as="geometry"/>
+      </mxCell>
+      <mxCell id="cloud" value="&lt;b style=&quot;font-size:17px&quot;&gt;Cloudinary image upload&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;Memories, invitation and puzzle upload image bytes directly from the browser. Firestore stores URLs. Puzzle cleanup removes Firestore records.&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#FFF5E3;strokeColor=#D8B775;" vertex="1" parent="1">
+        <mxGeometry x="60" y="935" width="575" height="130" as="geometry"/>
+      </mxCell>
+      <mxCell id="local" value="&lt;b style=&quot;font-size:17px&quot;&gt;Browser localStorage&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#47576F&quot;&gt;letterSent (letter draft and fetch fallback), invitePage_draft (invitation), puzzleUploaderDraft (puzzle) and vg_sender_occasion_{uid} (occasion cache).&lt;/span&gt;" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=12;fontFamily=Helvetica;fontColor=#18243A;fillColor=#F4F7FD;strokeColor=#B5C4DE;" vertex="1" parent="1">
+        <mxGeometry x="700" y="935" width="580" height="130" as="geometry"/>
+      </mxCell>
+      <mxCell id="profile-write" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="profile-writer" target="profile-doc">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="profile-read" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="profile-doc" target="profile-reader">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="letter-write" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="letter-writer" target="letter-doc">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="letter-read" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="letter-doc" target="letter-reader">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="cards-write" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="cards-writer" target="cards-doc">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="cards-read" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="cards-doc" target="cards-reader">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="invite-write" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="invite-writer" target="invite-doc">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="invite-read" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="invite-doc" target="invite-reader">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="puzzle-write" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="puzzle-writer" target="puzzle-doc">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="puzzle-read" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="puzzle-doc" target="puzzle-reader">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="share-write" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="share-writer" target="share-doc">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+      <mxCell id="response-write" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;defaultLabelBackgroundColor=page;labelBackgroundColor=#FFFFFF;strokeColor=#566B90;strokeWidth=2;endArrow=block;endFill=1;fontColor=#293A59;fontSize=12;" edge="1" parent="1" source="response-writer" target="response-doc">
+        <mxGeometry relative="1" as="geometry"/>
+      </mxCell>
+    </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
