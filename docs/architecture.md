@@ -11,8 +11,8 @@ Open [the editable architecture diagrams](architecture.drawio) in draw.io for fo
 | Signed-out sender entry | `features/auth/Auth.jsx` | Responsive login, signup (username, email, password, circular Terms & Conditions toggle), Google sign-in, password reset, branding, and subtle drifting ambient emojis using `authUtils.js`. |
 | `/` while signed in (first-time / unset occasion) | `features/home/OccasionOnboarding.jsx` | Full-screen personalized welcome and first-time occasion picker (`Ask for a Date` vs `Birthday Greeting`) mounted by `SenderLayout.jsx` until `Senders/{uid}.giftOccasion` is chosen. |
 | `/` while signed in | `features/layout/SenderLayout.jsx` & `features/home/HomeDashboard.jsx` | Renders the floating frosted-glass desktop navbar, mobile top bar + slide-over glass drawer, and the Gift Studio Home Dashboard with live occasion switching, readiness checklist, and receiver experience overview (`studioUtils.js`). |
-| `/letter` | `features/letter/LetterEditor.jsx` | Loads, drafts (`letterSent`), and saves the letter in 300-character pages using `letterUtils.js` and `LetterDecor.jsx`. |
-| `/preview` | `features/letter/LetterReader.jsx` | Previews the signed-in sender's live letter using the same reader component as the receiver route. |
+| `/letter` | `features/letter/LetterEditor.jsx` | Receives `occasion` from Sender Studio. Edits up to six new 300-character sheets, shows every sheet in longer saved letters, and saves one text string. Local writes use `letterSent`. |
+| `/preview` | `features/letter/LetterReader.jsx` | Receives `isPreview` from Sender Studio. Reveals the current editor draft when opened from the editor and subscribes to the saved letter on direct entry. |
 | `/memories` | `features/memories/MemoriesEditor.jsx` | Edits up to six image and caption cards using the shared `LoveCard.jsx` component. |
 | `/invitation` | `features/invitation/InvitationEditor.jsx` | Edits the event type, local date/time, up to three location photos, dress code, soundtrack, message, and preview navigation (lightly adapting heading copy when `giftOccasion === "birthday"`). |
 | `/puzzle` | `features/games/PuzzleUploader.jsx` | Validates PNG/JPEG/WebP images (<= 5 MB), persists local draft previews, uploads to Cloudinary, and maintains latest 3 Firestore records. |
@@ -24,13 +24,15 @@ Paths in this table are relative to `src/`.
 Receiver route order under `/love/:giftId`:
 
 1. The index renders `EnvelopeGate` (inline in `ReceiverFlow.jsx`). Unlocking the envelope reveals `ChaseMyHeart` in place. `game1` also renders `features/games/ChaseMyHeart.jsx` directly.
-2. `introduction` renders `features/letter/LetterReader.jsx`, subscribing to the sender's letter, paginating by rendered height, and animating the text.
+2. `introduction` renders `features/letter/LetterReader.jsx`, subscribing to the sender's letter, repaginating when the paper dimensions or font metrics change, and revealing each sheet one character at a time. The final sheet leads to the puzzle.
 3. `game2` renders `features/games/PuzzleGame.jsx`, loading the sender's latest uploaded puzzle photo (falling back to the sample image) with pointer capture, snapping, and completion.
 4. `pictureMessage` renders `features/memories/MemoriesViewer.jsx` using the shared `LoveCard.jsx`. Continue appears after flipping all available cards.
 5. `game3` renders `features/games/EatMeGame.jsx` with a cached head sprite (`features/games/head.jpg`), WASD keyboard controls, and mobile touch controls.
 6. `finalMessage` renders `features/invitation/InvitationViewer.jsx`, including location photos, YouTube/Spotify embeds, and the signed-out-compatible RSVP form leading to `ending`.
 
 Shared UI lives in `src/shared/Guide.jsx` (floating help button + modal + topic copy) and `src/shared/ImageUploader.jsx` (file picker + blob preview cleanup). All custom theme tokens, keyframes, and helper classes live in `src/index.css`.
+
+The Letter editor and reader share the responsive gingham frame in `features/letter/LetterDecor.jsx` and seven individually cropped `public/letter*.png` stickers. The editor keeps sheet boundaries while writing and joins manual sheets with a line break. Saved letters keep the raw text format and are repaginated on reload. Reader pagination fits the visible paper and preserves the full text.
 
 ## Firestore and Cloudinary
 

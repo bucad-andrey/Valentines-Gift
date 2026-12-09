@@ -25,6 +25,15 @@
   --color-success: #16a34a; /* green-600 */
   --color-error: #dc2626;   /* red-600 */
   --color-disabled: #d1d5db;/* gray-300 */
+  --color-letter-paper: #fffcf5;
+  --color-letter-lavender: #ebc0d6;
+  --color-letter-pink: #ffbed0;
+  --color-letter-rule: #f3dce4;
+  --color-letter-stitch: #d8a2be;
+  --color-letter-ink: #2b2428;
+  --color-letter-saved-soft: #dcfce7;
+  --color-letter-amber-soft: #fef3c7;
+  --color-letter-amber: #b45309;
 
   --box-shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.06);
   --box-shadow-card: 0 6px 25px rgba(0, 0, 0, 0.08);
@@ -40,6 +49,7 @@
   --font-heading: "Poppins", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-fancy: "Quicksand", cursive;
+  --font-letter: "Patrick Hand", cursive;
 
   /* === Border Radius === */
   --border-radius-xl: 1.25rem;
@@ -188,9 +198,114 @@
 }
 
 @layer components {
+  .vg-gingham {
+    background-color: var(--color-letter-paper);
+    background-image:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-letter-lavender) 55%, transparent) 50%, transparent 50%),
+      linear-gradient(color-mix(in srgb, var(--color-letter-pink) 55%, transparent) 50%, transparent 50%);
+    background-size: 24px 24px;
+    transition: box-shadow 240ms ease;
+  }
+
+  .vg-gingham::before {
+    position: absolute;
+    inset: 7px;
+    border: 1.5px dashed color-mix(in srgb, var(--color-letter-stitch) 85%, transparent);
+    border-radius: inherit;
+    pointer-events: none;
+    content: "";
+  }
+
+  .vg-stationery-idle {
+    box-shadow: 0 12px 32px rgb(190 24 93 / 12%);
+  }
+
+  .vg-stationery-focused {
+    box-shadow: 0 0 0 4px rgb(251 113 133 / 22%), 0 18px 42px rgb(244 63 94 / 18%);
+  }
+
+  .vg-letter-handwriting {
+    @apply font-letter text-[19px] leading-[28px] text-letter-ink sm:text-[22px] sm:leading-[34px];
+    tab-size: 4;
+  }
+
+  .vg-ruled-mobile,
+  .vg-ruled-desktop {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--letter-line-height) - 1px),
+      rgb(243 220 228 / 85%) calc(var(--letter-line-height) - 1px) var(--letter-line-height)
+    );
+    background-attachment: local;
+  }
+
+  .vg-ruled-mobile { --letter-line-height: 28px; }
+  .vg-ruled-desktop { --letter-line-height: 34px; }
+
+  .vg-paper-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-soft) transparent;
+  }
+
+  .vg-paper-scroll:hover {
+    scrollbar-color: var(--color-border-focus) transparent;
+  }
+
+  .vg-caret {
+    display: inline-block;
+    width: 2.5px;
+    height: 0.88em;
+    margin-right: -2.5px;
+    vertical-align: -0.06em;
+    background: var(--color-primary);
+    border-radius: 2px;
+    animation: vg-caret-blink 1s step-end infinite;
+  }
+
+  .vg-letter-dock {
+    @apply rounded-2xl border border-white/80 bg-white/55 p-3 shadow-sm backdrop-blur-xl;
+  }
+
+  .vg-letter-button {
+    @apply inline-flex min-h-9 items-center justify-center gap-1 rounded-full border border-border-soft bg-white/65 px-3 py-1.5 text-xs font-semibold text-rose-950 transition-colors hover:bg-primary-soft disabled:cursor-default disabled:opacity-45 aria-disabled:opacity-45;
+  }
+
+  .vg-letter-button:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+
+  .vg-letter-capacity {
+    appearance: none;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--color-primary-soft);
+    --capacity-fill: var(--color-primary);
+  }
+
+  .text-letter-amber .vg-letter-capacity { --capacity-fill: #d97706; }
+  .text-error .vg-letter-capacity { --capacity-fill: var(--color-error); }
+  .vg-letter-capacity::-webkit-progress-bar { background: var(--color-primary-soft); }
+  .vg-letter-capacity::-webkit-progress-value { background: var(--capacity-fill); }
+  .vg-letter-capacity::-moz-progress-bar { background: var(--capacity-fill); }
+
+  @media (width >= 40rem) {
+    .vg-gingham { background-size: 36px 36px; }
+    .vg-ruled-mobile { --letter-line-height: 34px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vg-caret { animation: none; }
+    .vg-gingham { transition: none; }
+  }
+
   .rounded-input {
     @apply w-full px-4 py-3 rounded-2xl bg-white/90 text-primary-text placeholder-gray-400 border border-border-soft transition focus:outline-none focus:border-border-focus focus:ring-4 focus:ring-rose-200/60;
   }
+}
+
+@keyframes vg-caret-blink {
+  50% { opacity: 0; }
 }
 
 /* === Guide Floating Trigger === */
