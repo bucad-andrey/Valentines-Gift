@@ -108,7 +108,7 @@ function SenderHeader({
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none lg:group-has-[[data-invitation-preview]]/sender:hidden">
         <nav
           aria-label="Primary sender navigation"
           className={`pointer-events-auto max-w-6xl mx-auto rounded-2xl border px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-3 transition-all duration-200 ${
@@ -422,7 +422,7 @@ export default function SenderLayout({ user }) {
   }
 
   return (
-    <>
+    <div className="group/sender contents">
       <SenderHeader
         displayName={displayName}
         occasion={occasion}
@@ -431,7 +431,7 @@ export default function SenderLayout({ user }) {
         switchingOccasion={savingOccasion}
       />
 
-      <main className="pt-22 sm:pt-24 px-4 sm:px-6 min-h-screen bg-gradient-to-br from-primary-soft to-secondary-soft">
+      <main className="pt-22 sm:pt-24 px-4 sm:px-6 min-h-screen bg-gradient-to-br from-primary-soft to-secondary-soft lg:has-[[data-invitation-preview]]:pt-9">
         <Suspense
           fallback={
             <div className="py-12 text-center text-primary-text text-lg">
@@ -457,7 +457,7 @@ export default function SenderLayout({ user }) {
             <Route path="memories" element={<MemoriesEditor key={user?.uid} occasion={occasion} />} />
             <Route
               path="invitation"
-              element={<InvitationEditor occasion={occasion} />}
+              element={<InvitationEditor key={user?.uid} occasion={occasion} />}
             />
             <Route path="puzzle" element={<PuzzleUploader userId={user?.uid} />} />
             <Route path="generateUrl" element={<ShareLink />} />
@@ -465,6 +465,6 @@ export default function SenderLayout({ user }) {
           </Routes>
         </Suspense>
       </main>
-    </>
+    </div>
   );
 }

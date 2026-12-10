@@ -14,7 +14,7 @@ Open [the editable architecture diagrams](architecture.drawio) in draw.io for fo
 | `/letter` | `features/letter/LetterEditor.jsx` | Receives `occasion` from Sender Studio. Edits up to six new 300-character sheets, shows every sheet in longer saved letters, and saves one text string. Local writes use `letterSent`. |
 | `/preview` | `features/letter/LetterReader.jsx` | Receives `isPreview` from Sender Studio. Reveals the current editor draft when opened from the editor and subscribes to the saved letter on direct entry. |
 | `/memories` | `features/memories/MemoriesEditor.jsx` | Receives `occasion` from Sender Studio. Edits six keepsakes with shared `LoveCard.jsx` photo and story faces, tracks per-slot changes, and previews the current draft in `MemoriesViewer.jsx`. |
-| `/invitation` | `features/invitation/InvitationEditor.jsx` | Edits the event type, local date/time, up to three location photos, dress code, soundtrack, message, and preview navigation (lightly adapting heading copy when `giftOccasion === "birthday"`). |
+| `/invitation` | `features/invitation/InvitationEditor.jsx` | Edits occasion-specific vibes, timing, three fixed location slots, dress code, soundtrack, and note. The desktop keepsake updates as the sender types. Full Receiver Preview and the mobile Live Preview show the current draft in place. |
 | `/puzzle` | `features/games/PuzzleUploader.jsx` | Validates PNG/JPEG/WebP images (<= 5 MB), persists local draft previews, uploads to Cloudinary, and maintains latest 3 Firestore records. |
 | `/generateUrl` | `features/share/ShareLink.jsx` | Verifies letter, memories, and invitation collections before writing gift metadata and displaying the share link. |
 | `/love/:giftId/*` | `features/layout/ReceiverFlow.jsx` | Mounts the envelope gate, receiver mini-game/content route tree, and closing ending screen. |
@@ -28,13 +28,15 @@ Receiver route order under `/love/:giftId`:
 3. `game2` renders `features/games/PuzzleGame.jsx`, loading the sender's latest uploaded puzzle photo (falling back to the sample image) with pointer capture, snapping, and completion.
 4. `pictureMessage` renders `features/memories/MemoriesViewer.jsx` for the gift's sender ID. It shows nonempty keepsakes in slot order, unlocks Continue after each card has been flipped, and offers Continue directly when the gift has no memories.
 5. `game3` renders `features/games/EatMeGame.jsx` with a cached head sprite (`features/games/head.jpg`), WASD keyboard controls, and mobile touch controls.
-6. `finalMessage` renders `features/invitation/InvitationViewer.jsx`, including location photos, YouTube/Spotify embeds, and the signed-out-compatible RSVP form leading to `ending`.
+6. `finalMessage` renders `features/invitation/InvitationViewer.jsx`, including the selected cover, a location switcher, a keepsake note, an autoplaying YouTube or Spotify soundtrack, and the signed-out-compatible RSVP form leading to `ending`.
 
 Shared UI lives in `src/shared/Guide.jsx` (floating help button + modal + topic copy) and `src/shared/ImageUploader.jsx` (file picker + blob preview cleanup). All custom theme tokens, keyframes, and helper classes live in `src/index.css`.
 
 The Letter editor and reader share the responsive gingham frame in `features/letter/LetterDecor.jsx` and seven individually cropped `public/letter*.png` stickers. The editor keeps sheet boundaries while writing and joins manual sheets with a line break. Saved letters keep the raw text format and are repaginated on reload. Reader pagination fits the visible paper and preserves the full text.
 
 The Memories editor and viewer share sorting, photo validation, card status, and occasion copy in `features/memories/memoriesUtils.js`. The viewer accepts `previewCards`, `occasion`, and `onExitPreview` for in-studio preview with the live draft photos and stories. In a gift link, it reads the saved cards and uses the sender's occasion when the profile is available.
+
+The Invitation editor and viewer share presets, legacy type resolution, dates and countdowns, image validation, readiness, and soundtrack parsing in `features/invitation/invitationUtils.js`. Full preview, mobile preview, and saved receiver views request soundtrack autoplay on mount, with player controls for browsers that require a tap. Exiting preview removes the player. The desktop keepsake shows soundtrack detection while typing. Preview RSVP shows feedback in place, and live RSVP calls the existing Firestore helper.
 
 ## Firestore and Cloudinary
 
