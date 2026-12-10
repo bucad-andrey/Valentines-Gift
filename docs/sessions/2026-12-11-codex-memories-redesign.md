@@ -1,0 +1,7 @@
+# Session handoff — Memories redesign
+
+- **Branch** `codex/memories-redesign`, based on the Letter redesign at `b9e134b`.
+- **Goal and outcome** Implemented the six-slot keepsake studio and receiver flip-to-unlock flow, including occasion-specific prompts, the live draft preview, and the mobile save and Continue controls.
+- **Changes and decisions** Shared flip cards and pure utilities serve the editor, preview, and receiver. The existing Firestore fields and Cloudinary helper handle persistence. Save retries skip successful writes and can retry fetching photo URLs independently. The save action requires content in each changed card.
+- **Verification** `npm run check` passed with 25 tests and clean lint and build. Chrome smoke on `npm run dev:smoke` used synthetic data at 1280 × 800 and 390 × 844. Checked the signed-out sender entry, receiver loading and empty fallbacks, load retry, upload validation, pick/discard and blob cleanup, draft preview and reset, long captions, partial save retry, reload, caption-only image preservation, and the receiver route to `game3`. Flipping scrolled cards preserved the page position in both layouts. The smoke runs reported zero console errors, broken images, or horizontal overflow. Mobile also verified a saved photo URL could be refreshed after a failed read without another upload.
+- **Resume** Use a disposable account and image in an [isolated Firebase and Cloudinary project](../verification.md#integration-setup) to verify live save and reload, caption-only image preservation, and the signed-out receiver unlock.

@@ -242,6 +242,22 @@
   .vg-ruled-mobile { --letter-line-height: 28px; }
   .vg-ruled-desktop { --letter-line-height: 34px; }
 
+  .vg-ruled-card {
+    --memory-line-height: 28px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--memory-line-height) - 1px),
+      rgb(243 220 228 / 85%) calc(var(--memory-line-height) - 1px) var(--memory-line-height)
+    );
+    background-attachment: local;
+  }
+
+  textarea.vg-ruled-card { background-position: 0 4px; }
+
+  .vg-unread-pulse {
+    animation: vg-unread-pulse 2.5s ease-out 3;
+  }
+
   .vg-paper-scroll {
     scrollbar-width: thin;
     scrollbar-color: var(--color-border-soft) transparent;
@@ -297,6 +313,7 @@
   @media (prefers-reduced-motion: reduce) {
     .vg-caret { animation: none; }
     .vg-gingham { transition: none; }
+    .vg-unread-pulse { animation: none; }
   }
 
   .rounded-input {
@@ -306,6 +323,11 @@
 
 @keyframes vg-caret-blink {
   50% { opacity: 0; }
+}
+
+@keyframes vg-unread-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(244 63 94 / 30%); }
+  65% { box-shadow: 0 0 0 6px rgb(244 63 94 / 0%); }
 }
 
 /* === Guide Floating Trigger === */

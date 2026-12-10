@@ -19,6 +19,7 @@ Run `npm run dev:smoke` and use the loopback URL printed by Vite. This server us
 | `/love/demo` | The envelope renders while signed out. Open it and check that an incorrect attempt leaves the envelope locked. For an unlock test, use the demo value defined in `src/features/layout/ReceiverFlow.jsx`. |
 | `/love/demo/game1` | Start the game, tap a heart to gain a point, and check that a bomb costs one life. Verify retry after loss and that the win button leads to `introduction` under the same gift link. |
 | `/love/demo/game2` | Toggle the hint, try a wrong drop, then check that correctly placed pieces snap into position. Exercise drag with a mouse and on a touch viewport. |
+| `/memories` and `/love/demo/pictureMessage` | Check the signed-out entry and receiver loading, error/retry, and empty states with synthetic data. With filled fixtures, verify live draft preview, photo-only and story-only covers, and that flipping a scrolled card keeps its page position. Open every filled card and follow Continue to `game3`. |
 | `/love/demo/game3` | Check WASD, mobile movement controls, collision feedback, and retry. The win action should lead to `finalMessage` under the same gift link. |
 | `/love/demo/ending` | The closing message animates. Refresh the deep link and verify that it renders again. |
 

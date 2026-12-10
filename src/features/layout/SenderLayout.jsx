@@ -454,7 +454,7 @@ export default function SenderLayout({ user }) {
             />
             <Route path="letter" element={<LetterEditor key={user?.uid} occasion={occasion} />} />
             <Route path="preview" element={<LetterReader key={user?.uid} userId={user?.uid} isPreview />} />
-            <Route path="memories" element={<MemoriesEditor />} />
+            <Route path="memories" element={<MemoriesEditor key={user?.uid} occasion={occasion} />} />
             <Route
               path="invitation"
               element={<InvitationEditor occasion={occasion} />}
