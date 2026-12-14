@@ -1,0 +1,219 @@
+/* The game can mount inside either the envelope or the direct receiver route. */
+body:has(.screen) {
+  overflow: hidden;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: max(13px, env(safe-area-inset-top)) 16px max(13px, env(safe-area-inset-bottom));
+  color: #422536;
+  background:
+    linear-gradient(90deg, #ffbed080 50%, transparent 50%),
+    linear-gradient(#ebabc780 50%, transparent 50%), #fff1f4;
+  background-size: 40px 40px;
+}
+
+.paper {
+  position: relative;
+  width: min(530px, 100%);
+  height: min(820px, 100dvh - 80px);
+  padding: 22px;
+  border-radius: 26px;
+  background: var(--color-letter-paper);
+  box-shadow: 0 6px 0 #e5a0b35c, 0 12px 25px #76253e1a;
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 2px dashed var(--color-letter-stitch);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.paper button:focus-visible {
+  outline: 3px solid #593d9c;
+  outline-offset: 2px;
+}
+
+.sound, .row button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #76253e;
+  background: var(--color-primary-soft);
+  font: bold 19px var(--font-body);
+}
+
+.sound {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 1;
+}
+
+.card, .game {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: 16px;
+}
+
+.card {
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3.6dvh, 34px);
+}
+
+.card small {
+  color: #99264a;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.card img { width: min(220px, 29dvh); }
+
+.paper h1 {
+  color: #76253e;
+  font: 700 clamp(26px, 7.8vw, 36px)/1.15 var(--font-heading);
+  letter-spacing: -1px;
+}
+
+.card p { text-wrap: balance; }
+
+.note {
+  color: #982144;
+  font: 22px/1.3 var(--font-letter);
+  text-wrap: balance;
+}
+
+.card button {
+  width: min(250px, 100%);
+  min-height: 54px;
+  margin-top: 18px;
+  border-radius: 99px;
+  background: #b91d48;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 #851636;
+}
+
+.card button:active { transform: translateY(2px); }
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 55px;
+}
+
+.row h1 { font-size: clamp(18px, 5.4vw, 25px); }
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  background: var(--color-primary-soft);
+  border-radius: 18px;
+  padding: 14px 13px;
+  color: #982144;
+  font-weight: 700;
+  font-size: clamp(16px, 4.6vw, 18px);
+  white-space: nowrap;
+}
+
+.clock { color: #422536; }
+.low { color: #aa1236; }
+
+.track {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 9px;
+  background: white;
+  overflow: hidden;
+}
+
+.track div {
+  height: 100%;
+  background: #d12548;
+  transform-origin: left;
+}
+
+.field {
+  position: relative;
+  flex: 1;
+  background: repeating-linear-gradient(#fff5f7 0 41px, var(--color-letter-rule) 41px 42px);
+  border-radius: 18px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.field .target {
+  position: absolute;
+  width: clamp(48px, 25% - 4px, 68px);
+  aspect-ratio: 1;
+  transition: none;
+  padding: 1px;
+  touch-action: none;
+}
+
+.target img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.paper .target:focus-visible { outline-offset: -3px; }
+
+.feedback {
+  position: absolute;
+  translate: -50% 0;
+  color: #952047;
+  background: var(--color-letter-paper);
+  font-weight: 700;
+  font-size: 21px;
+  pointer-events: none;
+  border-radius: 16px;
+  padding: 4px;
+}
+
+@keyframes reveal {
+  from { transform: scale(.6) rotate(-12deg); }
+  70% { transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { animation: reveal .6s ease-out; }
+}
+
+@media (max-height: 710px) {
+  .paper { height: 100%; padding: 18px; }
+  .card { gap: 16px; }
+  .card img { width: 162px; }
+  .game { gap: 10px; }
+  .sound { top: 18px; right: 18px; }
+  .card button { margin-top: 9px; }
+  .note { font-size: 19px; }
+}
+
+@media (max-height: 520px) {
+  .paper { min-height: 315px; }
+  .card { gap: 8px; }
+  .card img { width: 90px; }
+  .card button { margin: 0; }
+  .hud { padding: 5px; gap: 4px; }
+  .game { gap: 5px; }
+}

@@ -61,7 +61,6 @@ Cloudinary receives image bytes through a browser upload with the configured uns
 | `letterSent` | Raw letter text written by `LetterEditor.jsx` and read as a fallback by `fetchMessage`. |
 | `invitePage_draft` | JSON managed by `InvitationEditor.jsx` with form values, selected location index, previews, and uploaded URLs. A saved Firestore invitation takes precedence on load. |
 | `puzzleUploaderDraft` | JSON managed by `PuzzleUploader.jsx` with `preview` and `uploadedUrl`. Reload restores preview and URL; a new upload requires a selected `File`. |
-| `debugChaseMyHeart` | The value `1` enables extra first-game diagnostics in `ChaseMyHeart.jsx`. |
 | `vg_sender_occasion_{uid}` | Local cache of the signed-in sender's chosen `giftOccasion` (`"date"` or `"birthday"`) managed by `SenderLayout.jsx`; Firestore `Senders/{uid}.giftOccasion` takes precedence on load. |
 
 ## Current implementation gaps
@@ -72,4 +71,4 @@ These are remaining product gaps to account for when planning future work:
 | --- | --- |
 | Share links and expiration | Generation writes a randomized metadata ID, then returns `/love/{uid}`. Receiver views use that URL parameter as the sender UID. There is no receiver-side metadata lookup, expiry enforcement, or seven-day deletion job. Firebase rules and hosting-side settings live outside this repo. |
 | Envelope and soundtrack | The envelope checks a hard-coded client-side value (`"i"`). This is a UI gate; there is no sender-configurable envelope secret or soundtrack consent screen. Music links and embeds live on the final-message page. |
-| Puzzle mistakes and game audio | The puzzle displays a maximum mistake count and continues beyond that count. The audio files in `public/` are currently unused. |
+| Puzzle mistakes | The puzzle displays a maximum mistake count and continues beyond that count. |
