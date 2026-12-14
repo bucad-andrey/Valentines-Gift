@@ -12,7 +12,9 @@ export function soundOffset(buffer) {
   return first === buffer.length ? 0 : Math.max(0, first / buffer.sampleRate - 0.003);
 }
 
-export function useGameAudio() {
+const defaultClips = ["pop", "bomb", "win", "lose"];
+
+export function useGameAudio(clips = defaultClips) {
   const audio = useRef(null);
   useEffect(() => {
     if (!window.AudioContext) return;
@@ -20,7 +22,7 @@ export function useGameAudio() {
     const context = new AudioContext({ latencyHint: "interactive" });
     const effects = new Map();
     const active = new Set();
-    for (const name of ["pop", "bomb", "win", "lose"]) {
+    for (const name of clips) {
       fetch(`/${name}.mp3`, { signal: controller.signal })
         .then(response => {
           if (!response.ok) throw new Error("Unavailable effect");
@@ -43,7 +45,7 @@ export function useGameAudio() {
     function play(name) {
       unlock();
       const effect = effects.get(name);
-      if (!effect) return;
+      if (!effect) return false;
       // A fresh source can start immediately even during rapid successive taps.
       const source = context.createBufferSource();
       source.buffer = effect.buffer;
@@ -51,15 +53,36 @@ export function useGameAudio() {
       active.add(source);
       source.onended = () => active.delete(source);
       source.start(0, effect.offset);
+      return true;
     }
 
-    audio.current = { unlock, play, stop };
+    function chime(notes, slide = false) {
+      unlock();
+      const now = context.currentTime;
+      notes.forEach((frequency, i) => {
+        const voice = context.createOscillator();
+        const gain = context.createGain();
+        const start = now + i * 0.061;
+        voice.frequency.value = frequency;
+        if (slide) voice.frequency.exponentialRampToValueAtTime(frequency * 0.78, start + 0.13);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.09, start + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.25);
+        voice.connect(gain).connect(context.destination);
+        active.add(voice);
+        voice.onended = () => active.delete(voice);
+        voice.start(start);
+        voice.stop(start + 0.27);
+      });
+    }
+
+    audio.current = { unlock, play, stop, chime };
     return () => {
       audio.current = null;
       controller.abort();
       stop();
       context.close();
     };
-  }, []);
+  }, [clips]);
   return audio;
 }

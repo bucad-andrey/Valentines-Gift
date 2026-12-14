@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { advanceRound, catchItem, newRound, GOAL, ROUND_MS, TRAVEL_MS, LANES } from "./chaseMyHeartUtils";
-import { useGameAudio } from "./chaseMyHeartAudio";
+import { useGameAudio } from "./gameAudio";
 import styles from "./ChaseMyHeart.module.css";
 import envelope from "./chaseEnvelope.svg";
 import heart from "/heart.png";

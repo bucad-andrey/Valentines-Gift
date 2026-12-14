@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { newRound, advanceRound, catchItem, ROUND_MS, TRAVEL_MS, GOAL } from "../src/features/games/chaseMyHeartUtils.js";
-import { soundOffset } from "../src/features/games/chaseMyHeartAudio.js";
+import { soundOffset } from "../src/features/games/gameAudio.js";
 
 test("skip MP3 lead-in, preserving a short attack and checking both channels", () => {
   const buffer = {

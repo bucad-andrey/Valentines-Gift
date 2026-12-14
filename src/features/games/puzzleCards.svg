@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 169" aria-hidden="true">
+<g stroke="#9b3852" stroke-width="2.4" stroke-linejoin="round" fill="#fff9ef">
+<g transform="rotate(-14 89 91)"><rect x="38" y="29" width="107" height="127" rx="5" fill="#db7990"/><rect x="38" y="24" width="107" height="127" rx="5"/><rect x="48" y="34" width="87" height="87" rx="2" fill="#ffccdc"/>
+<circle cx="66" cy="52" r="8" fill="#fff7ce" stroke="none"/><path d="M48 105l23-29 31 21 33-18v42H48z" fill="#e07997"/></g>
+<g transform="rotate(11 150 86)"><rect x="103" y="22" width="107" height="129" rx="5" fill="#df8b9e"/><rect x="103" y="17" width="107" height="129" rx="5"/>
+<rect x="113" y="27" width="87" height="87" fill="#ffe2ea"/>
+<path d="M113 70h15c-10-20 24-20 14 0h15v15c20-10 20 24 0 14v15h-44z" fill="#f5a0b3"/>
+<path d="M157 27v15c20-10 20 24 0 14v14h15c-10-20 24-20 14 0h14V27z" fill="#ef6c89"/>
+<path d="M157 137q-18-14-8-18 5-2 8 4 5-7 10-3 6 6-10 17z" fill="#ef4265" stroke-width="1.6"/></g></g>
+<path d="M21 22l4 11 11 4-11 4-4 11-4-11-11-4 11-4zM226 102l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#bd264e"/><circle cx="227" cy="38" r="3" fill="#bd264e"/></svg>

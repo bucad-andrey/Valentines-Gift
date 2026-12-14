@@ -1,0 +1,622 @@
+body:has(.device) {
+  overflow: hidden;
+}
+
+.device {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  container-type: size;
+  overflow: auto;
+  font: 14px var(--font-body);
+  background: linear-gradient(90deg, #ffbed080 50%, transparent 50%), linear-gradient(#ebabc780 50%, transparent 50%), #fff1f4;
+  background-size: 40px 40px;
+}
+
+.stage {
+  height: 100%;
+  min-height: 560px;
+  grid-template-rows: 1fr;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3.4cqh, 36px) 14px;
+  color: #432337;
+}
+
+.paper {
+  position: relative;
+  width: min(100%, 520px);
+  height: min(100%, 860px);
+  min-height: 0;
+  background: var(--color-letter-paper);
+  border-radius: 26px;
+  padding: 22px;
+  box-shadow: 0 5px #d389a447, 0 12px 28px #76253e20;
+}
+
+.paper:before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 2px dashed var(--color-letter-stitch);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.device button {
+  touch-action: manipulation;
+  font-weight: bold;
+  padding: 8px 11px;
+}
+
+.device h1, .device h2 {
+  font-family: var(--font-heading);
+  color: #76253e;
+  letter-spacing: -1px;
+  line-height: 1.12;
+  font-weight: 800;
+}
+
+.device h1 {
+  font-size: clamp(26px, 7.3cqw, 36px);
+}
+
+.device h2 {
+  font-size: clamp(19px, 5.5cqw, 27px);
+}
+
+.controls {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  z-index: 2;
+}
+
+.device .icon {
+  display: grid;
+  place-items: center;
+  color: #842846;
+  background: #ffe4e6;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+}
+
+.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  gap: clamp(15px, 3.3cqh, 30px);
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #982144;
+}
+
+.card p {
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 280px;
+  text-wrap: balance;
+}
+
+.hand, .device figcaption {
+  font: 20px/1.35 var(--font-letter);
+  color: #97224a;
+  text-align: center;
+}
+
+.device .primary {
+  border: none;
+  background: #b91d48;
+  color: white;
+  font-weight: 700;
+  font-size: 17px;
+  min-height: 54px;
+  width: min(250px, 100%);
+  border-radius: 40px;
+  box-shadow: 0 4px 0 #851636;
+  margin-top: 9px;
+}
+
+.device .link {
+  border: none;
+  text-decoration: underline;
+  background: none;
+  color: #932144;
+  min-height: 48px;
+}
+
+.art {
+  width:  min(245px, 31cqh);
+  height: auto;
+  display: block;
+}
+
+.art.loading {
+  animation: pulse 1s infinite alternate;
+}
+
+.play {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 10px;
+  --tile: min(24cqw, calc((100cqh - 356px)/6), 94px);
+}
+
+.line {
+  justify-content: space-between;
+}
+
+.title {
+  flex: none;
+  height: 48px;
+  padding-right: 100px;
+}
+
+.progress {
+  background: #ffeaeb;
+  border-radius: 16px;
+  padding: 5px 8px 5px 14px;
+  gap: 14px;
+}
+
+.count {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 700;
+  color: #912046;
+}
+
+.track {
+  height: 6px;
+  background: white;
+  border-radius: 6px;
+  margin-top: 7px;
+  overflow: hidden;
+}
+
+.bar {
+  background: #c2264c;
+  height: 100%;
+  transition: width .2s;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #fffdf9;
+  color: #922046;
+  border: 1px solid #e9bccc;
+  border-radius: 13px;
+  height: 48px;
+  min-width: 92px;
+}
+
+.hint[aria-pressed=true] {
+  background: #992446;
+  color: #fff;
+}
+
+.workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 8px;
+}
+
+.pola {
+  background: white;
+  padding: 9px 9px 4px;
+  box-shadow: 0 3px 10px #62273c20, 0 1px 2px #5e334327;
+  position: relative;
+  border: 1px solid #f2e5df;
+  border-radius: 4px;
+}
+
+.pola:before {
+  content: '';
+  position: absolute;
+  width: 32%;
+  height: 18px;
+  top: -8px;
+  left: 34%;
+  transform: rotate(-4deg);
+  background: repeating-linear-gradient(45deg, #f4b0c8bc 0 5px, #ffd3dfbc 5px 10px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.device figcaption {
+  font-size: 17px;
+  line-height: 30px;
+}
+
+.board, .tray {
+  display: grid;
+  grid-template-columns: repeat(3, var(--tile));
+  grid-template-rows: repeat(3, var(--tile));
+  position: relative;
+}
+
+.board {
+  background: #fff4ef;
+  isolation: isolate;
+}
+
+.board>canvas {
+  position: absolute;
+  inset: 0;
+  opacity: .28;
+  z-index: -1;
+}
+
+.tray {
+  gap: 6px;
+  border-radius: 14px;
+  padding: 8px;
+  background: #fae5ec;
+}
+
+.device .cell, .device .piece, .hole {
+  border: 0;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  background: transparent;
+  outline: 1px dashed #dba0ad;
+  outline-offset: -1px;
+  color: #af697e;
+  user-select: none;
+}
+
+.device .cell:not(.pic):after {
+  content: '✧';
+  font-size: 18px;
+  color: #d48499;
+}
+
+.device .pic {
+  outline: none;
+}
+
+.device canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.device .piece, .hole {
+  border-radius: 8px;
+  touch-action: none;
+}
+
+.device .piece {
+  cursor: grab;
+  box-shadow: 0 2px 4px #7a41563b;
+}
+
+.device .selected, .device .cell.hover {
+  outline: 3px solid #ae1542;
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.device .cell.hover {
+  background: #f6c6d299;
+}
+
+.device .cell:focus-visible, .device .piece:focus-visible {
+  outline: 3px solid #593d9c;
+  outline-offset: -3px;
+  z-index: 2;
+}
+
+.device .piece.dragging {
+  opacity: .22;
+}
+
+.ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  border-radius: 7px;
+  box-shadow: 0 7px 16px #52203355;
+  opacity: .91;
+}
+
+.trayWrap {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.message {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: #842846;
+  line-height: 20px;
+}
+
+.device .wrong {
+  animation: shake .32s;
+  outline: 3px solid #ba2d46;
+  outline-offset: -3px;
+}
+
+.device .snapped {
+  position: relative;
+}
+
+.device .snapped:after {
+  content: '✦';
+  position: absolute;
+  color: var(--color-letter-paper);
+  text-shadow: 0 0 6px #9a4958;
+  font-size: 26px;
+  animation: spark .48s forwards;
+}
+
+.final {
+  transform: rotate(-3deg);
+  animation: open .45s ease-out;
+}
+
+.final canvas {
+  display: block;
+  width: min(64cqw, 38cqh, 326px);
+  height: min(64cqw, 38cqh, 326px);
+  object-fit: contain;
+  background: #fff5f5;
+}
+
+.card.won {
+  gap: 12px;
+  padding-top: 40px;
+}
+
+.card.won h1 {
+  font-size: clamp(24px, 6.6cqw, 31px);
+}
+
+@keyframes shake {
+  25%, 75% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes spark {
+  to {
+    opacity: 0;
+    transform: translateY(-18px) scale(1.6);
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: rotate(-10deg) scale(.8);
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: .4;
+  }
+}
+
+@container (height < 710px) {
+  .stage {
+    padding: 12px 14px;
+  }
+  .paper {
+    padding: 17px;
+  }
+  .controls {
+    top: 17px;
+    right: 17px;
+  }
+  .play {
+    gap: 5px;
+    --tile: max(48px, min(24cqw, calc((100cqh - 272px)/6)));
+  }
+  .workspace {
+    gap: 4px;
+  }
+  .progress {
+    padding: 1px 5px 1px 12px;
+  }
+  .tray {
+    padding: 6px;
+    gap: 4px;
+  }
+  .trayWrap {
+    gap: 4px;
+  }
+  .card {
+    gap: 16px;
+  }
+  .art {
+    width: 177px;
+  }
+  .hand {
+    font-size: 17px;
+  }
+  .card.won {
+    gap: 7px;
+  }
+  .final canvas {
+    width: 32cqh;
+    height: 32cqh;
+  }
+  .device figcaption {
+    font-size: 15px;
+    line-height: 24px;
+  }
+}
+
+@container (width >= 760px) and (orientation: landscape) {
+  .paper.playing {
+    width: min(94cqw, 1030px);
+    height: clamp(445px, 90cqh, 730px);
+    padding: 34px 46px;
+  }
+  .playing .controls {
+    top: 34px;
+    right: 46px;
+  }
+  .play {
+    gap: 18px;
+    --tile: max(48px, min(11cqw, calc((90cqh - 286px)/3), 130px));
+  }
+  .workspace {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  .tray {
+    padding: 12px;
+    gap: 9px;
+  }
+  .trayWrap {
+    gap: 16px;
+  }
+  .message {
+    font-size: 17px;
+  }
+  .pola {
+    padding: 13px 13px 6px;
+  }
+  .device figcaption {
+    line-height: 42px;
+    font-size: 21px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .device * {
+    transition: none!important;
+    animation: none!important;
+  }
+  .device .snapped:after {
+    display: none;
+  }
+}
+
+.controls, .line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.device button:focus-visible {
+  outline: 3px solid #663da0;
+  outline-offset: 2px;
+}
+
+.device button:disabled {
+  cursor: default;
+}
+
+.piece canvas, .cell canvas {
+  min-width: 0;
+  min-height: 0;
+}
+
+@container (width < 370px) {
+  .title h2 {
+    font-size: 17px;
+  }
+  .eyebrow {
+    letter-spacing: 1px;
+  }
+}
+
+@container (orientation:landscape) and (height < 560px) and (width >= 570px) {
+  .stage {
+    padding: 6px;
+    min-height: 334px;
+  }
+  .paper.playing {
+    width: min(98cqw, 960px);
+    height: 100%;
+    padding: 14px 22px;
+  }
+  .playing .controls {
+    top: 14px;
+    right: 22px;
+  }
+  .play {
+    gap: 4px;
+    --tile: clamp(48px, min(12cqw, (100cqh - 222px)/3), 110px);
+  }
+  .workspace {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  .tray {
+    padding: 6px;
+    gap: 4px;
+  }
+  .pola {
+    padding: 7px;
+  }
+  .device figcaption {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .trayWrap {
+    gap: 4px;
+  }
+  .message {
+    font-size: 13px;
+  }
+  .paper:not(.playing) {
+    height: auto;
+    min-height: 100%;
+    padding: 18px;
+  }
+  .card, .card.won {
+    gap: 7px;
+    padding-top: 0;
+  }
+  .art {
+    width: 86px;
+  }
+  .final canvas {
+    width: 30cqh;
+    height: 30cqh;
+  }
+  .card h1 {
+    font-size: 24px;
+  }
+  .card p {
+    font-size: 14px;
+  }
+  .device .primary {
+    margin: 0;
+    min-height: 48px;
+  }
+}
